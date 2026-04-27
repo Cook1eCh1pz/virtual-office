@@ -53,6 +53,9 @@ class HabitStorage:
         """
         Save habit data to JSON file using atomic write to prevent corruption.
         """
+        if not isinstance(data, dict):
+            raise ValueError("Data must be a dictionary")
+        
         try:
             # Create parent directory if it doesn't exist
             self.file_path.parent.mkdir(parents=True, exist_ok=True)

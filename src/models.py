@@ -16,9 +16,21 @@ class Habit:
     completion_dates: Set[date] = field(default_factory=set)
     
     def __post_init__(self):
-        """Ensure completion_dates is a set."""
+        """Ensure completion_dates is a set and validate data."""
         if isinstance(self.completion_dates, list):
             self.completion_dates = set(self.completion_dates)
+        
+        # Validate name is not empty
+        if not self.name or not self.name.strip():
+            raise ValueError("Habit name cannot be empty")
+        
+        # Validate created_date is a date object
+        if not isinstance(self.created_date, date):
+            raise ValueError("created_date must be a date object")
+        
+        # Ensure completion_dates only contains date objects
+        if not all(isinstance(d, date) for d in self.completion_dates):
+            raise ValueError("All completion dates must be date objects")
     
     def is_completed_today(self) -> bool:
         """Check if the habit was completed today."""
@@ -86,11 +98,23 @@ class Habit:
     @classmethod
     def from_dict(cls, data: Dict) -> 'Habit':
         """Create habit from dictionary loaded from JSON."""
-        return cls(
-            name=data['name'],
-            created_date=date.fromisoformat(data['created_date']),
-            completion_dates={date.fromisoformat(d) for d in data['completion_dates']}
-        )
+        # Validate required fields
+        if not isinstance(data, dict):
+            raise ValueError("Habit data must be a dictionary")
+        
+        required_fields = ['name', 'created_date', 'completion_dates']
+        for field in required_fields:
+            if field not in data:
+                raise ValueError(f"Missing required field: {field}")
+        
+        try:
+            return cls(
+                name=data['name'],
+                created_date=date.fromisoformat(data['created_date']),
+                completion_dates={date.fromisoformat(d) for d in data['completion_dates']}
+            )
+        except (ValueError, TypeError) as e:
+            raise ValueError(f"Invalid habit data format: {e}")
 
 
 class HabitTracker:
@@ -98,6 +122,9 @@ class HabitTracker:
     
     def __init__(self, storage):
         """Initialize with a storage backend."""
+        if storage is None:
+            raise ValueError("Storage backend cannot be None")
+        
         self.storage = storage
         self._habits: Dict[str, Habit] = {}
         self._load_habits()
@@ -108,9 +135,13 @@ class HabitTracker:
         self._habits = {}
         
         for habit_data in data.get('habits', []):
-            habit = Habit.from_dict(habit_data)
-            # Use lowercase name as key for case-insensitive lookup
-            self._habits[habit.name.lower()] = habit
+            try:
+                habit = Habit.from_dict(habit_data)
+                # Use lowercase name as key for case-insensitive lookup
+                self._habits[habit.name.lower()] = habit
+            except ValueError as e:
+                print(f"Warning: Skipping invalid habit data: {e}")
+                continue
     
     def _save_habits(self):
         """Save habits to storage."""
@@ -124,6 +155,9 @@ class HabitTracker:
         Add a new habit. Returns True if added, False if already exists.
         Performs case-insensitive duplicate checking.
         """
+        if not isinstance(name, str):
+            raise ValueError("Habit name must be a string")
+        
         name = name.strip()
         if not name:
             raise ValueError("Habit name cannot be empty")
@@ -139,6 +173,8 @@ class HabitTracker:
     
     def get_habit(self, name: str) -> Optional[Habit]:
         """Get a habit by name (case-insensitive)."""
+        if not isinstance(name, str):
+            return None
         return self._habits.get(name.lower())
     
     def mark_habit_done(self, name: str) -> bool:
@@ -147,6 +183,9 @@ class HabitTracker:
         Returns True if newly marked, False if already done.
         Raises ValueError if habit doesn't exist.
         """
+        if not isinstance(name, str):
+            raise ValueError("Habit name must be a string")
+        
         habit = self.get_habit(name)
         if not habit:
             raise ValueError(f"Habit '{name}' not found")
