@@ -57,6 +57,11 @@ class Habit:
             return 0
         
         sorted_dates = sorted(self.completion_dates)
+        
+        # Handle single completion date
+        if len(sorted_dates) == 1:
+            return 1
+            
         best_streak = 1
         current_streak = 1
         
