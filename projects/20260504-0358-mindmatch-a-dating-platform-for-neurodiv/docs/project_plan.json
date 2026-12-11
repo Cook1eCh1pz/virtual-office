@@ -1,0 +1,602 @@
+{
+  "epics": [
+    {
+      "id": "E1",
+      "title": "User Authentication & Profile Management",
+      "stories": [
+        {
+          "id": "S1.1",
+          "title": "User Registration & Authentication",
+          "description": "Email/password registration with JWT authentication and email verification",
+          "acceptance_criteria": [
+            "Users can register with email and password",
+            "Password validation meets security standards",
+            "Email verification required before activation",
+            "JWT tokens for session management"
+          ],
+          "tasks": [
+            {
+              "id": "T1.1.1",
+              "title": "Prisma User Schema Setup",
+              "description": "Create User model with auth fields",
+              "estimated_hours": 4,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.2",
+              "title": "Registration API",
+              "description": "Build email/password registration endpoint",
+              "estimated_hours": 6,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.3",
+              "title": "Email Verification System",
+              "description": "Implement email verification flow",
+              "estimated_hours": 8,
+              "dependencies": ["T1.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.4",
+              "title": "React Registration Form",
+              "description": "Build registration UI with validation",
+              "estimated_hours": 8,
+              "dependencies": ["T1.1.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S1.2",
+          "title": "Profile Creation System",
+          "description": "Role-based profile creation with immutable role assignment",
+          "acceptance_criteria": [
+            "Users select permanent role from predefined list",
+            "Profile includes age, location, bio, interests",
+            "Role cannot be changed after selection",
+            "Profile validation and editing interface"
+          ],
+          "tasks": [
+            {
+              "id": "T1.2.1",
+              "title": "Profile Schema Extension",
+              "description": "Add profile fields to User model",
+              "estimated_hours": 3,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.2",
+              "title": "Profile Creation API",
+              "description": "Build profile CRUD endpoints with role logic",
+              "estimated_hours": 10,
+              "dependencies": ["T1.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.3",
+              "title": "React Profile Form",
+              "description": "Create profile creation and edit interface",
+              "estimated_hours": 15,
+              "dependencies": ["T1.2.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S1.3",
+          "title": "Photo Upload & Privacy",
+          "description": "Photo upload system with privacy controls and visibility toggles",
+          "acceptance_criteria": [
+            "Users can upload up to 5 photos",
+            "Photos hidden until mutual connection",
+            "Privacy toggle controls",
+            "File validation and storage"
+          ],
+          "tasks": [
+            {
+              "id": "T1.3.1",
+              "title": "Photo Storage Setup",
+              "description": "Configure file storage system",
+              "estimated_hours": 6,
+              "dependencies": [],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.2",
+              "title": "Photo Upload API",
+              "description": "Build photo upload with validation",
+              "estimated_hours": 8,
+              "dependencies": ["T1.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.3",
+              "title": "React Photo Component",
+              "description": "Create photo upload UI with preview",
+              "estimated_hours": 8,
+              "dependencies": ["T1.3.2"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Matching Algorithm & Discovery",
+      "stories": [
+        {
+          "id": "S2.1",
+          "title": "MBTI Assessment System",
+          "description": "16-question MBTI quiz with personality type calculation and storage",
+          "acceptance_criteria": [
+            "16-question MBTI quiz during onboarding",
+            "Automatic personality type calculation",
+            "Results stored on user profile",
+            "Quiz retake functionality"
+          ],
+          "tasks": [
+            {
+              "id": "T2.1.1",
+              "title": "MBTI Quiz Design",
+              "description": "Create 16-question quiz with scoring logic",
+              "estimated_hours": 8,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.2",
+              "title": "Quiz API Endpoints",
+              "description": "Build quiz submission and results API",
+              "estimated_hours": 8,
+              "dependencies": ["T2.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.3",
+              "title": "React Quiz Interface",
+              "description": "Create quiz UI with progress tracking",
+              "estimated_hours": 12,
+              "dependencies": ["T2.1.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S2.2",
+          "title": "Multi-Factor Matching Algorithm",
+          "description": "Core matching algorithm considering role compatibility, interests, personality, and location",
+          "acceptance_criteria": [
+            "Role compatibility prioritization",
+            "Interest keyword matching",
+            "MBTI compatibility scoring",
+            "Location proximity filtering",
+            "Configurable algorithm weights"
+          ],
+          "tasks": [
+            {
+              "id": "T2.2.1",
+              "title": "Algorithm Architecture",
+              "description": "Design matching algorithm with configurable weights",
+              "estimated_hours": 8,
+              "dependencies": ["T2.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.2.2",
+              "title": "Role Compatibility Logic",
+              "description": "Implement role-based matching rules",
+              "estimated_hours": 12,
+              "dependencies": ["T2.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.2.3",
+              "title": "Match Ranking API",
+              "description": "Create match recommendation endpoint",
+              "estimated_hours": 8,
+              "dependencies": ["T2.2.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S2.3",
+          "title": "Swipe Interface & Matching",
+          "description": "Tinder-style swipe interface with mutual match detection",
+          "acceptance_criteria": [
+            "Card-based profile browsing",
+            "Left/right swipe functionality",
+            "Mutual match detection",
+            "Match notifications",
+            "Undo swipe feature"
+          ],
+          "tasks": [
+            {
+              "id": "T2.3.1",
+              "title": "Swipe Tracking API",
+              "description": "Build like/pass action tracking",
+              "estimated_hours": 8,
+              "dependencies": ["T2.2.3"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.3.2",
+              "title": "Match Detection Logic",
+              "description": "Implement mutual match creation",
+              "estimated_hours": 6,
+              "dependencies": ["T2.3.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.3.3",
+              "title": "React Swipe Interface",
+              "description": "Create Tinder-style swipe cards",
+              "estimated_hours": 16,
+              "dependencies": ["T2.3.1"],
+              "priority": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Messaging System",
+      "stories": [
+        {
+          "id": "S3.1",
+          "title": "Real-time Messaging Infrastructure",
+          "description": "WebSocket-based messaging with delivery status and typing indicators",
+          "acceptance_criteria": [
+            "WebSocket server infrastructure",
+            "Message delivery within 1-2 seconds",
+            "Typing indicators and presence",
+            "Connection management and reconnection",
+            "Message status tracking"
+          ],
+          "tasks": [
+            {
+              "id": "T3.1.1",
+              "title": "WebSocket Server Setup",
+              "description": "Configure WebSocket infrastructure",
+              "estimated_hours": 10,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.2",
+              "title": "Message Schema Design",
+              "description": "Create message model with delivery status",
+              "estimated_hours": 4,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.3",
+              "title": "Message Delivery System",
+              "description": "Implement real-time message delivery",
+              "estimated_hours": 12,
+              "dependencies": ["T3.1.1", "T3.1.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S3.2",
+          "title": "Asymmetric Messaging",
+          "description": "Send messages without mutual swipe with unlimited messaging",
+          "acceptance_criteria": [
+            "Message any user without matching",
+            "No message rate limits",
+            "Message history persistence",
+            "Soft delete functionality",
+            "Block user capability"
+          ],
+          "tasks": [
+            {
+              "id": "T3.2.1",
+              "title": "Message Sending API",
+              "description": "Build unrestricted messaging endpoint",
+              "estimated_hours": 6,
+              "dependencies": ["T3.1.3"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.2",
+              "title": "Message History System",
+              "description": "Implement persistent message storage",
+              "estimated_hours": 8,
+              "dependencies": ["T3.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.3",
+              "title": "Blocking System",
+              "description": "Add user blocking functionality",
+              "estimated_hours": 6,
+              "dependencies": ["T3.2.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S3.3",
+          "title": "Messaging Interface",
+          "description": "Real-time chat interface with conversation management",
+          "acceptance_criteria": [
+            "Real-time chat interface",
+            "Conversation list with previews",
+            "Message status indicators",
+            "WebSocket client connection",
+            "Typing indicators display"
+          ],
+          "tasks": [
+            {
+              "id": "T3.3.1",
+              "title": "WebSocket Client",
+              "description": "Build React WebSocket connection",
+              "estimated_hours": 8,
+              "dependencies": ["T3.1.3"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.3.2",
+              "title": "Chat Interface",
+              "description": "Create real-time messaging UI",
+              "estimated_hours": 16,
+              "dependencies": ["T3.3.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.3.3",
+              "title": "Conversation List",
+              "description": "Build conversation management interface",
+              "estimated_hours": 10,
+              "dependencies": ["T3.3.1"],
+              "priority": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Safety & Moderation",
+      "stories": [
+        {
+          "id": "S4.1",
+          "title": "User Reporting System",
+          "description": "Report inappropriate behavior with moderation review workflow",
+          "acceptance_criteria": [
+            "Report button on all profiles",
+            "Categorized reporting reasons",
+            "Evidence attachment capability",
+            "Moderation dashboard for review",
+            "Report logging and tracking"
+          ],
+          "tasks": [
+            {
+              "id": "T4.1.1",
+              "title": "Reporting Schema",
+              "description": "Create report model with categories",
+              "estimated_hours": 4,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.2",
+              "title": "Report Submission API",
+              "description": "Build report creation endpoint",
+              "estimated_hours": 6,
+              "dependencies": ["T4.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.3",
+              "title": "Moderation Dashboard",
+              "description": "Create admin review interface",
+              "estimated_hours": 12,
+              "dependencies": ["T4.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.4",
+              "title": "React Report Form",
+              "description": "Build user reporting interface",
+              "estimated_hours": 8,
+              "dependencies": ["T4.1.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S4.2",
+          "title": "Shadowban System",
+          "description": "Restrict visibility of reported users without notification",
+          "acceptance_criteria": [
+            "Hide shadowbanned users from discovery",
+            "Prevent new message sending",
+            "Track shadowbanned user activity",
+            "Appeal system for review",
+            "No notification to shadowbanned user"
+          ],
+          "tasks": [
+            {
+              "id": "T4.2.1",
+              "title": "Shadowban Logic",
+              "description": "Implement shadowban restrictions",
+              "estimated_hours": 8,
+              "dependencies": ["T4.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.2.2",
+              "title": "Shadowban Management",
+              "description": "Build moderation controls for shadowban",
+              "estimated_hours": 6,
+              "dependencies": ["T4.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.2.3",
+              "title": "Appeal System",
+              "description": "Create shadowban appeal workflow",
+              "estimated_hours": 8,
+              "dependencies": ["T4.2.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "User Experience & Features",
+      "stories": [
+        {
+          "id": "S5.1",
+          "title": "Custom Interests System",
+          "description": "Free-form interest input with matching integration",
+          "acceptance_criteria": [
+            "Up to 20 custom interests per user",
+            "Free-form text input",
+            "Interest editing and deletion",
+            "Searchable and matchable interests",
+            "Display on user profiles"
+          ],
+          "tasks": [
+            {
+              "id": "T5.1.1",
+              "title": "Interests Schema",
+              "description": "Create interests model and relationships",
+              "estimated_hours": 3,
+              "dependencies": [],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.1.2",
+              "title": "Interests API",
+              "description": "Build CRUD endpoints for interests",
+              "estimated_hours": 6,
+              "dependencies": ["T5.1.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.1.3",
+              "title": "Interest Matching Logic",
+              "description": "Implement keyword matching for interests",
+              "estimated_hours": 8,
+              "dependencies": ["T5.1.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.1.4",
+              "title": "React Interests Interface",
+              "description": "Create interests management UI",
+              "estimated_hours": 8,
+              "dependencies": ["T5.1.2"],
+              "priority": "medium"
+            }
+          ]
+        },
+        {
+          "id": "S5.2",
+          "title": "Onboarding Flow",
+          "description": "Guided setup from registration to first swipe",
+          "acceptance_criteria": [
+            "Sequential onboarding steps",
+            "Progress tracking and resume capability",
+            "Skip logic for optional steps",
+            "Completion under 10 minutes",
+            "Clear CTA to start swiping"
+          ],
+          "tasks": [
+            {
+              "id": "T5.2.1",
+              "title": "Onboarding Logic",
+              "description": "Design flow sequence and progress tracking",
+              "estimated_hours": 6,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T5.2.2",
+              "title": "React Onboarding Wizard",
+              "description": "Create guided onboarding interface",
+              "estimated_hours": 20,
+              "dependencies": ["T5.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T5.2.3",
+              "title": "Progress Persistence",
+              "description": "Implement resume functionality",
+              "estimated_hours": 6,
+              "dependencies": ["T5.2.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S5.3",
+          "title": "User Dashboard",
+          "description": "Profile management and account overview interface",
+          "acceptance_criteria": [
+            "Profile preview as others see it",
+            "Quick access to matches and conversations",
+            "Account settings management",
+            "Profile editing capabilities",
+            "Activity overview"
+          ],
+          "tasks": [
+            {
+              "id": "T5.3.1",
+              "title": "Dashboard API",
+              "description": "Build user data aggregation endpoint",
+              "estimated_hours": 6,
+              "dependencies": [],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.3.2",
+              "title": "React Dashboard",
+              "description": "Create user dashboard interface",
+              "estimated_hours": 12,
+              "dependencies": ["T5.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.3.3",
+              "title": "Account Settings",
+              "description": "Build settings management interface",
+              "estimated_hours": 8,
+              "dependencies": ["T5.3.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "team_id": "backend",
+      "team_name": "Backend Development Team",
+      "epics": ["E1", "E2", "E3", "E4"],
+      "model_tier": "code"
+    },
+    {
+      "team_id": "frontend",
+      "team_name": "Frontend Development Team", 
+      "epics": ["E1", "E2", "E3", "E5"],
+      "model_tier": "code"
+    }
+  ],
+  "sprint_count": 8,
+  "current_sprint": 1
+}

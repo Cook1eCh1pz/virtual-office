@@ -1,0 +1,25 @@
+[project]
+name = "virtual-office"
+version = "0.1.0"
+description = "Multi-agent AI development team using hybrid methodologies"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai[anthropic]>=0.100.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+tui = [
+    "textual>=0.50.0",
+]
+
+[project.scripts]
+virtual-office = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crews*", "flows*", "agents*", "config*", "memory*", "models*", "output*"]

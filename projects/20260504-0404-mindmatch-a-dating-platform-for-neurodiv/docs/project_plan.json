@@ -1,0 +1,400 @@
+{
+  "epics": [
+    {
+      "id": "E1",
+      "title": "User Authentication & Profile System",
+      "stories": [
+        {
+          "id": "S1.1",
+          "title": "User Registration & Authentication",
+          "description": "Complete user signup, login, and email verification system",
+          "acceptance_criteria": ["Users can register with email/password", "Email verification required", "Password reset functionality", "JWT-based session management"],
+          "tasks": [
+            {
+              "id": "T1.1.1",
+              "title": "Backend - Auth API & Email Verification",
+              "description": "Registration, login, password reset APIs with SendGrid integration",
+              "estimated_hours": 20,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.2",
+              "title": "Frontend - Auth Forms & Flow",
+              "description": "Registration, login, password reset forms with validation",
+              "estimated_hours": 16,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S1.2",
+          "title": "Profile Creation with Role System",
+          "description": "User profiles with immutable roles, bio, interests, and MBTI assessment",
+          "acceptance_criteria": ["Profile with permanent role selection", "MBTI personality quiz", "Custom interests management", "Location and bio fields"],
+          "tasks": [
+            {
+              "id": "T1.2.1",
+              "title": "Backend - Profile & MBTI Data Models",
+              "description": "Prisma schema for profiles, roles, MBTI questions and scoring logic",
+              "estimated_hours": 18,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.2",
+              "title": "Backend - Profile & Assessment APIs",
+              "description": "Profile CRUD, MBTI quiz endpoints, interests management",
+              "estimated_hours": 22,
+              "dependencies": ["T1.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.3",
+              "title": "Frontend - Profile Creation & MBTI Quiz",
+              "description": "Multi-step profile form, role selection, MBTI quiz interface",
+              "estimated_hours": 28,
+              "dependencies": ["T1.2.2"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S1.3",
+          "title": "Photo Management System",
+          "description": "Photo upload with privacy controls based on match status",
+          "acceptance_criteria": ["Photo upload with validation", "Privacy controls hide photos until matched", "Multiple photo support"],
+          "tasks": [
+            {
+              "id": "T1.3.1",
+              "title": "Backend - Photo Upload & Privacy Logic",
+              "description": "File upload API, CDN integration, match-based visibility rules",
+              "estimated_hours": 20,
+              "dependencies": ["T1.2.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.2",
+              "title": "Frontend - Photo Upload & Gallery",
+              "description": "Drag-drop upload, photo cropping, gallery with privacy indicators",
+              "estimated_hours": 16,
+              "dependencies": ["T1.3.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Matching & Discovery System",
+      "stories": [
+        {
+          "id": "S2.1",
+          "title": "Multi-Factor Matching Algorithm",
+          "description": "Compatibility algorithm using roles, interests, MBTI, and location",
+          "acceptance_criteria": ["Role compatibility scoring", "Interest keyword matching", "MBTI compatibility", "Location-based grouping", "Configurable algorithm weights"],
+          "tasks": [
+            {
+              "id": "T2.1.1",
+              "title": "Backend - Matching Algorithm Core",
+              "description": "Compatibility scoring with role, interest, MBTI, location factors",
+              "estimated_hours": 32,
+              "dependencies": ["T1.2.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.2",
+              "title": "Backend - Matching API & Admin Config",
+              "description": "Get matches endpoint, algorithm weight configuration for admins",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S2.2",
+          "title": "Swiping Interface & Match Management",
+          "description": "Tinder-style swipe interface with match detection and history",
+          "acceptance_criteria": ["Smooth swipe animations", "Mutual match detection", "Match notifications", "Match history view"],
+          "tasks": [
+            {
+              "id": "T2.2.1",
+              "title": "Backend - Swipe Logic & Match Detection",
+              "description": "Record swipes, detect mutual matches, match history API",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.2.2",
+              "title": "Frontend - Swipe Cards & Match UI",
+              "description": "Animated swipe cards, match notifications, match list interface",
+              "estimated_hours": 24,
+              "dependencies": ["T2.2.1", "T1.2.3"],
+              "priority": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Messaging System",
+      "stories": [
+        {
+          "id": "S3.1",
+          "title": "Asymmetric Messaging Core",
+          "description": "Message system allowing contact without mutual swipe",
+          "acceptance_criteria": ["Send messages without mutual match", "Message history preservation", "No message limits"],
+          "tasks": [
+            {
+              "id": "T3.1.1",
+              "title": "Backend - Message Data Model & API",
+              "description": "Message schema, conversation threading, send/retrieve endpoints",
+              "estimated_hours": 20,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.2",
+              "title": "Frontend - Basic Message Interface",
+              "description": "Message list, input components, conversation view",
+              "estimated_hours": 16,
+              "dependencies": ["T3.1.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S3.2",
+          "title": "Real-Time WebSocket Messaging",
+          "description": "Live messaging with typing indicators and read receipts",
+          "acceptance_criteria": ["Real-time message delivery", "Typing indicators", "Read receipts", "Connection handling"],
+          "tasks": [
+            {
+              "id": "T3.2.1",
+              "title": "Backend - WebSocket Server & Real-Time Logic",
+              "description": "Socket.io server, live message delivery, typing indicators, presence",
+              "estimated_hours": 30,
+              "dependencies": ["T3.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.2",
+              "title": "Frontend - WebSocket Client & Real-Time UI",
+              "description": "Socket.io client, live updates, typing indicators, reconnection logic",
+              "estimated_hours": 22,
+              "dependencies": ["T3.2.1", "T3.1.2"],
+              "priority": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Safety & Moderation System",
+      "stories": [
+        {
+          "id": "S4.1",
+          "title": "User Safety Controls",
+          "description": "Blocking, reporting, and privacy enforcement",
+          "acceptance_criteria": ["Block/unblock users", "Report users with categories", "Privacy enforcement", "Immediate blocking effect"],
+          "tasks": [
+            {
+              "id": "T4.1.1",
+              "title": "Backend - Blocking & Reporting System",
+              "description": "Block/unblock API, report submission, privacy filter integration",
+              "estimated_hours": 22,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.2",
+              "title": "Frontend - Safety UI Components",
+              "description": "Block buttons, report forms, blocked users management",
+              "estimated_hours": 14,
+              "dependencies": ["T4.1.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S4.2",
+          "title": "Automated Safety Detection",
+          "description": "Pattern analysis for predatory behavior and age discrepancies",
+          "acceptance_criteria": ["Message pattern analysis", "Age discrepancy detection", "Automated flagging", "Manual review workflow"],
+          "tasks": [
+            {
+              "id": "T4.2.1",
+              "title": "Backend - Detection Algorithms & Moderation Queue",
+              "description": "NLP pattern analysis, age discrepancy tracking, automated flagging system",
+              "estimated_hours": 32,
+              "dependencies": ["T3.2.1", "T4.1.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T4.2.2",
+              "title": "Backend - Admin Moderation APIs",
+              "description": "Admin authentication, report review, user management, ban actions",
+              "estimated_hours": 18,
+              "dependencies": ["T4.2.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Admin Dashboard & User Experience",
+      "stories": [
+        {
+          "id": "S5.1",
+          "title": "Admin Dashboard",
+          "description": "Moderation interface for reviewing reports and managing users",
+          "acceptance_criteria": ["Admin authentication", "Report review interface", "User management", "Algorithm configuration"],
+          "tasks": [
+            {
+              "id": "T5.1.1",
+              "title": "Frontend - Admin Dashboard Interface",
+              "description": "Admin login, report review, user management, moderation statistics",
+              "estimated_hours": 24,
+              "dependencies": ["T4.2.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.1.2",
+              "title": "Frontend - Algorithm Configuration UI",
+              "description": "Interface to adjust matching weights and test algorithm changes",
+              "estimated_hours": 12,
+              "dependencies": ["T2.1.2", "T5.1.1"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S5.2",
+          "title": "Onboarding & Responsive Design",
+          "description": "Streamlined onboarding flow and mobile-responsive interface",
+          "acceptance_criteria": ["5-minute onboarding flow", "Progress tracking", "Mobile responsiveness", "Touch optimization"],
+          "tasks": [
+            {
+              "id": "T5.2.1",
+              "title": "Frontend - Onboarding Flow Integration",
+              "description": "Multi-step onboarding with progress tracking and state management",
+              "estimated_hours": 20,
+              "dependencies": ["T1.2.3", "T1.3.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T5.2.2",
+              "title": "Frontend - Responsive Design & Mobile Optimization",
+              "description": "Tailwind responsive system, mobile navigation, touch interactions",
+              "estimated_hours": 24,
+              "dependencies": ["T5.2.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S5.3",
+          "title": "Notifications & Account Management",
+          "description": "Notification system and account deletion features",
+          "acceptance_criteria": ["In-app and email notifications", "Notification preferences", "Account deletion", "Data export"],
+          "tasks": [
+            {
+              "id": "T5.3.1",
+              "title": "Backend - Notification & Account Management",
+              "description": "Notification service, email integration, account deletion, data export",
+              "estimated_hours": 18,
+              "dependencies": ["T3.2.1", "T2.2.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T5.3.2",
+              "title": "Frontend - Notifications & Settings UI",
+              "description": "Notification UI, preferences, account settings, deletion flow",
+              "estimated_hours": 12,
+              "dependencies": ["T5.3.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Infrastructure & Deployment",
+      "stories": [
+        {
+          "id": "S6.1",
+          "title": "Database & API Infrastructure",
+          "description": "Database setup, API architecture, and documentation",
+          "acceptance_criteria": ["SQLite with Prisma ORM", "RESTful API design", "OpenAPI documentation", "Migration system"],
+          "tasks": [
+            {
+              "id": "T6.1.1",
+              "title": "Backend - Database Schema & Migration System",
+              "description": "Complete Prisma schema, migration workflow, indexing optimization",
+              "estimated_hours": 16,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T6.1.2",
+              "title": "Backend - API Architecture & Documentation",
+              "description": "Express routing, OpenAPI docs, error handling, rate limiting",
+              "estimated_hours": 18,
+              "dependencies": ["T6.1.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S6.2",
+          "title": "Production Deployment",
+          "description": "Cloud deployment, monitoring, and backup systems",
+          "acceptance_criteria": ["Cloud deployment setup", "Monitoring and logging", "Backup and recovery", "CI/CD pipeline"],
+          "tasks": [
+            {
+              "id": "T6.2.1",
+              "title": "Backend - Production Environment & Monitoring",
+              "description": "Cloud deployment, monitoring setup, error tracking, performance metrics",
+              "estimated_hours": 14,
+              "dependencies": ["T6.1.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T6.2.2",
+              "title": "Backend - Backup & CI/CD Pipeline",
+              "description": "Automated backups, disaster recovery, deployment automation",
+              "estimated_hours": 8,
+              "dependencies": ["T6.2.1"],
+              "priority": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "team_id": "frontend",
+      "team_name": "Frontend Development Team",
+      "epics": ["E1", "E2", "E4", "E5"],
+      "model_tier": "code"
+    },
+    {
+      "team_id": "backend",
+      "team_name": "Backend Development Team",
+      "epics": ["E1", "E2", "E3", "E4", "E6"],
+      "model_tier": "code"
+    }
+  ],
+  "sprint_count": 8,
+  "current_sprint": 1
+}

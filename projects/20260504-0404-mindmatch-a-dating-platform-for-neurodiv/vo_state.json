@@ -1,0 +1,1105 @@
+{
+  "project_idea": "MindMatch - A Dating Platform for Neurodivergent & Mentally Ill Adults PROJECT OVERVIEW: MindMatch is a judgment-free, role-based dating platform designed for adults aged 18-28 with serious mental health conditions (BPD, hypersexuality, and similar). The platform facilitates real-life connections between users who seek non-traditional relationship dynamics. Inspired by the online communities where these users already connect (Discord, Reddit), MindMatch bridges the gap from e-dating to in-person meetups. TARGET AUDIENCE: - Adults aged 18-28 with serious mental health conditions - People seeking role-based relationships (caregiver/dependent dynamics) - UK-first launch, built for international scalability TECH STACK: - Frontend: React (Next.js) web application with Tailwind CSS for styling - Backend: Node.js REST API - Database: SQLite with Prisma ORM - Real-time: WebSockets for messaging CORE FEATURES: 1. User Profiles & Role System - One profile per user with a single permanent role (e.g., caretaker, kitten, therapist, daddy, mommy, pet, mental support) - No secondary roles or profile switching - Profile displays: age, role, location (city/area), custom interests, MBTI personality type, bio - Photos are optional and hidden until a connection is made (user-toggleable) - Mental health condition disclosure is optional 2. Personality Assessment - 16-question Myers-Briggs (MBTI) personality questionnaire during onboarding - Personality type displayed on profile and used in matching algorithm 3. Swiping & Matching - Tinder-style swipe interface for browsing profiles - Multi-factor matching algorithm combining: * Role compatibility (complementary roles prioritized) * Shared interests/hobbies (keyword matching) * MBTI personality compatibility * Location proximity (city/area level) - Mutual swipe unlocks full messaging - Users can also send messages WITHOUT mutual swipe (asymmetric messaging) - Messages are delivered immediately to recipient - Recipient can respond without swiping back (keeps their algorithm unaffected) - No message limits or restrictions 4. Interests & Discovery - Free-form custom interests/hobbies (user-typed, not predefined tags) - Primary focus: video games, entertainment, and niche interests - Searchable/matchable for discovering similar users 5. Location-Based Matching - City/area level visibility (not exact coordinates) - Groups nearby users together to facilitate real-life dates - UK-focused for MVP with international scaling architecture 6. Relationship Preferences - All standard options: casual dating, serious relationship, friendship, roleplay/online only - Users select what they're looking for 7. Safety & Moderation - User reporting system with shadowban consequences - Predator detection via message pattern analysis and age-lie detection - No formal age verification for MVP (self-attestation only) - Blocked users cannot see blocker's profile 8. Onboarding Flow - Sign up (email/password) -> Create profile (role, bio, interests) -> Take MBTI quiz -> Optional photo upload -> Start swiping NON-FUNCTIONAL REQUIREMENTS: - Scalability is a core architectural concern from day one - The app must feel polished with a proper web UI (not a terminal/CLI app) - Permissive of intense emotional dynamics and lust-based connections - Judgment-free environment as the core value proposition",
+  "effort": "full",
+  "requirements": {
+    "project_name": "MindMatch - A Dating Platform for Neurodivergent & Mentally Ill Adults",
+    "summary": "MindMatch is a judgment-free, role-based dating platform designed for adults aged 18-28 with serious mental health conditions (BPD, hypersexuality, and similar). The platform facilitates real-life connections between users who seek non-traditional relationship dynamics, bridging the gap from online communities (Discord, Reddit) to in-person meetups. UK-first launch with international scalability architecture. Built on React (Next.js) frontend, Node.js REST API backend, SQLite database with Prisma ORM, and WebSockets for real-time messaging.",
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "User Registration & Authentication",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can sign up with email and password",
+          "Email verification is required before account activation",
+          "Users can reset forgotten passwords via email link",
+          "Password meets minimum security requirements (minimum 8 characters, mixed case, numbers)"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "User Profile Creation with Role System",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Each user creates one permanent profile with a single immutable role (caretaker, kitten, therapist, daddy, mommy, pet, mental support, or custom)",
+          "Profile displays: age, role, location (city/area level, not exact coordinates), custom interests, MBTI personality type, and bio",
+          "Role cannot be changed after initial selection",
+          "Users cannot create multiple profiles or switch roles",
+          "Mental health condition disclosure is optional and user-controlled",
+          "Bio field supports text formatting (line breaks, basic markdown)"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "MBTI Personality Assessment & Display",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "16-question Myers-Briggs personality questionnaire presented during onboarding",
+          "Personality type calculated and displayed on user profile",
+          "Personality type is used as input to matching algorithm",
+          "Users can retake the assessment to update their type",
+          "Assessment results are stored and historicized"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "Photo Management with Privacy Control",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Photo upload is optional during onboarding and anytime after",
+          "Photos are hidden from other users until a mutual match is made",
+          "Users can toggle photo visibility on/off independently",
+          "Matched users can see each other's photos immediately after match",
+          "Users can upload multiple photos and set a primary photo",
+          "Photo uploads are validated for file type and size (max 5MB, JPEG/PNG only)"
+        ]
+      },
+      {
+        "id": "FR-005",
+        "description": "Swiping & Matching Interface",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Tinder-style swipe interface displays one profile card at a time",
+          "Users can swipe right (like) or left (pass) on profiles",
+          "Swiping is responsive and smooth with no lag",
+          "Mutual swipes (both users swipe right) create a match",
+          "Matched users are notified of the match in real-time",
+          "Users can view their match history and active matches"
+        ]
+      },
+      {
+        "id": "FR-006",
+        "description": "Multi-Factor Matching Algorithm",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Algorithm prioritizes role compatibility (complementary roles ranked higher)",
+          "Algorithm incorporates shared interests via keyword matching across user interests",
+          "Algorithm incorporates MBTI personality compatibility scoring",
+          "Algorithm incorporates location proximity (city/area level grouping)",
+          "Algorithm weights are configurable by admin without code deployment",
+          "Algorithm returns ranked candidate profiles in order of compatibility score",
+          "Users can filter results by relationship preference (casual, serious, friendship, roleplay/online)"
+        ]
+      },
+      {
+        "id": "FR-007",
+        "description": "Custom Interests & Discovery",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can add free-form custom interests/hobbies (user-typed, not predefined tags)",
+          "Users can add unlimited interests",
+          "Interests are searchable and matchable in the algorithm",
+          "Interests support common keywords (video games, entertainment, niche interests)",
+          "Users can edit or delete interests anytime",
+          "Interests are displayed on user profile"
+        ]
+      },
+      {
+        "id": "FR-008",
+        "description": "Location-Based Matching & Grouping",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Location is stored and displayed at city/area level (not exact GPS coordinates)",
+          "Matching algorithm groups nearby users together",
+          "Users can filter matches by location radius (e.g., same city, within 10 miles, nationwide)",
+          "Location data is used to facilitate real-life date planning",
+          "Users can hide their location if desired",
+          "MVP focuses on UK locations with international architecture planned"
+        ]
+      },
+      {
+        "id": "FR-009",
+        "description": "Relationship Preferences Selection",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users select one or more relationship preferences: casual dating, serious relationship, friendship, roleplay/online only",
+          "Relationship preferences are displayed on profile",
+          "Matching algorithm filters candidates by compatible relationship preferences",
+          "Users can update relationship preferences anytime"
+        ]
+      },
+      {
+        "id": "FR-010",
+        "description": "Asymmetric Messaging System",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can send messages to any other user without requiring a mutual swipe",
+          "Messages are delivered immediately to recipient",
+          "Recipient can respond without swiping back (keeps their algorithm unaffected)",
+          "Sender's swipe status does not affect recipient's ability to message back",
+          "No message limits or restrictions on message count",
+          "Message history is preserved and searchable",
+          "Users can delete individual messages or entire conversations"
+        ]
+      },
+      {
+        "id": "FR-011",
+        "description": "Real-Time Messaging with WebSockets",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Messages are delivered in real-time via WebSocket connection",
+          "Typing indicators show when other user is composing a message",
+          "Delivery status shows: sent, delivered, read",
+          "Users receive notifications for new messages (in-app and optional push)",
+          "Connection handles network interruptions gracefully with reconnection logic",
+          "Message ordering is consistent across all clients"
+        ]
+      },
+      {
+        "id": "FR-012",
+        "description": "User Blocking & Privacy Controls",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can block other users from their profile or conversation view",
+          "Blocked users cannot see blocker's profile in search or swipe interface",
+          "Blocked users cannot send messages to blocker",
+          "Users can unblock users anytime",
+          "Blocked users list is private and not visible to others",
+          "Blocking is immediate and takes effect within 5 seconds"
+        ]
+      },
+      {
+        "id": "FR-013",
+        "description": "User Reporting & Safety System",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can report other users with reason categories (harassment, inappropriate content, underage, predatory behavior, etc.)",
+          "Reports include optional message/evidence field",
+          "Reported users are reviewed by moderation team",
+          "Confirmed violations result in shadowban (user can still log in but cannot be discovered by others)",
+          "Users are notified if their report results in action (optional)",
+          "Report history is tracked for pattern detection"
+        ]
+      },
+      {
+        "id": "FR-014",
+        "description": "Predator Detection & Age-Lie Detection",
+        "priority": "should-have",
+        "acceptance_criteria": [
+          "System analyzes message patterns for predatory behavior (grooming language, age-inappropriate requests)",
+          "System flags accounts with suspicious age-related discrepancies (e.g., claiming different ages across sessions)",
+          "Flagged accounts trigger manual review by moderation team",
+          "Confirmed predatory behavior results in permanent ban",
+          "System logs detection events for audit trail"
+        ]
+      },
+      {
+        "id": "FR-015",
+        "description": "Onboarding Flow",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Onboarding sequence: Sign up (email/password) → Create profile (role, bio, interests) → Take MBTI quiz → Optional photo upload → Start swiping",
+          "Each step is clearly labeled with progress indicator",
+          "Users can skip optional steps but are encouraged to complete them",
+          "Users can return to edit profile before completing onboarding",
+          "Onboarding takes less than 5 minutes for typical user",
+          "Mobile-responsive design for onboarding flow"
+        ]
+      },
+      {
+        "id": "FR-016",
+        "description": "User Profile Viewing & Editing",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Users can view their own complete profile",
+          "Users can edit all profile fields except role",
+          "Changes take effect immediately",
+          "Users can view other users' profiles (if not blocked)",
+          "Profile view shows all public information: age, role, location, interests, MBTI, bio, photos (if matched or visible)",
+          "Users can see when their profile was last updated"
+        ]
+      },
+      {
+        "id": "FR-017",
+        "description": "Match History & Active Matches View",
+        "priority": "should-have",
+        "acceptance_criteria": [
+          "Users can view list of all active matches",
+          "Users can view match history (past matches)",
+          "Match list shows last message timestamp and preview",
+          "Match list can be sorted by recent, alphabetical, or compatibility score",
+          "Users can unmatched from match view",
+          "Unmatched users are removed from active matches but conversation history is preserved"
+        ]
+      },
+      {
+        "id": "FR-018",
+        "description": "Search & Discovery (Optional Advanced Feature)",
+        "priority": "nice-to-have",
+        "acceptance_criteria": [
+          "Users can search for profiles by interests, role, or location",
+          "Search results are ranked by compatibility score",
+          "Search supports filters (age range, location, role, relationship preference)",
+          "Search results update in real-time as filters change"
+        ]
+      },
+      {
+        "id": "FR-019",
+        "description": "Admin Dashboard for Moderation",
+        "priority": "should-have",
+        "acceptance_criteria": [
+          "Admin interface to view reported users and reports",
+          "Admin can review flagged accounts and message patterns",
+          "Admin can issue shadowbans or permanent bans",
+          "Admin can view user statistics (total users, active users, reports)",
+          "Admin can configure algorithm weights",
+          "Admin audit log tracks all moderation actions"
+        ]
+      },
+      {
+        "id": "FR-020",
+        "description": "User Account Deletion & Data Export",
+        "priority": "should-have",
+        "acceptance_criteria": [
+          "Users can request account deletion from settings",
+          "Account deletion removes all profile data within 30 days",
+          "Messages are anonymized but conversation history is preserved for other users",
+          "Users can export their data in standard format (CSV/JSON) before deletion",
+          "Deletion request requires email confirmation"
+        ]
+      },
+      {
+        "id": "FR-021",
+        "description": "Notification System",
+        "priority": "should-have",
+        "acceptance_criteria": [
+          "Users receive notifications for: new matches, new messages, profile views",
+          "Notifications are delivered in-app and optionally via email",
+          "Users can customize notification preferences (frequency, type)",
+          "Notifications include relevant context (who matched, message preview)",
+          "Notification history is viewable in app"
+        ]
+      },
+      {
+        "id": "FR-022",
+        "description": "Responsive Web Design",
+        "priority": "must-have",
+        "acceptance_criteria": [
+          "Application is fully functional on desktop (1920x1080 and above)",
+          "Application is fully functional on tablet (iPad, 768px width)",
+          "Application is fully functional on mobile (iPhone, 375px width)",
+          "No horizontal scrolling required on any device",
+          "Touch interactions are optimized for mobile (larger tap targets)",
+          "Performance is acceptable on 4G networks (page load < 3 seconds)"
+        ]
+      }
+    ],
+    "non_functional_requirements": [
+      {
+        "id": "NFR-001",
+        "category": "Scalability",
+        "description": "Architecture must support horizontal scaling from MVP (100 users) to 100,000+ concurrent users. Database queries must be optimized with proper indexing. API endpoints must support caching strategies. WebSocket connections must be managed efficiently with load balancing."
+      },
+      {
+        "id": "NFR-002",
+        "category": "Performance",
+        "description": "Page load time must not exceed 3 seconds on 4G networks. API response time for matching algorithm must not exceed 1 second. WebSocket message delivery must be real-time (< 500ms latency). Database queries must execute within 200ms for typical operations."
+      },
+      {
+        "id": "NFR-003",
+        "category": "Security",
+        "description": "All passwords must be hashed with bcrypt or equivalent. HTTPS/TLS encryption required for all data in transit. User data must be encrypted at rest for sensitive fields (messages, location). API endpoints must validate and sanitize all inputs to prevent SQL injection and XSS. Rate limiting must prevent brute-force attacks on authentication endpoints."
+      },
+      {
+        "id": "NFR-004",
+        "category": "Data Privacy",
+        "description": "Platform must comply with UK GDPR and Data Protection Act 2018. User data collection must be transparent and opt-in where applicable. Users must have right to access, rectify, and delete their data. Privacy policy must clearly explain data usage and third-party sharing (if any). No user data should be shared with third parties without explicit consent."
+      },
+      {
+        "id": "NFR-005",
+        "category": "Availability",
+        "description": "System must maintain 99.5% uptime (excluding planned maintenance). Planned maintenance windows should be scheduled during off-peak hours (2-4 AM UTC). Backup and disaster recovery procedures must be in place with RTO of 4 hours and RPO of 1 hour."
+      },
+      {
+        "id": "NFR-006",
+        "category": "Usability",
+        "description": "UI must be intuitive and require minimal training. Onboarding should take less than 5 minutes. All interactive elements must be accessible (WCAG 2.1 AA standard). Error messages must be clear and actionable. Platform must support dark mode for accessibility."
+      },
+      {
+        "id": "NFR-007",
+        "category": "Reliability",
+        "description": "System must handle graceful degradation when services fail (e.g., messaging unavailable but swiping still works). Error handling must be comprehensive with proper logging. Failed transactions must be retryable. Data consistency must be maintained across distributed components."
+      },
+      {
+        "id": "NFR-008",
+        "category": "Maintainability",
+        "description": "Code must follow consistent style guidelines and be well-documented. Architecture must be modular to allow independent scaling of components. Database migrations must be version-controlled and reversible. Logging must be comprehensive for debugging and monitoring."
+      },
+      {
+        "id": "NFR-009",
+        "category": "Localization",
+        "description": "MVP focuses on UK market but architecture must support international expansion. All date/time displays must be timezone-aware. Currency and measurement units must be localized. Text must support multiple languages (future requirement)."
+      },
+      {
+        "id": "NFR-010",
+        "category": "Compliance",
+        "description": "Platform must comply with Online Safety Bill (UK) requirements. Age verification mechanisms must be in place (self-attestation for MVP, third-party verification for future). Content moderation must follow platform guidelines. Data retention policies must align with legal requirements."
+      },
+      {
+        "id": "NFR-011",
+        "category": "Monitoring & Analytics",
+        "description": "System must track key metrics: user growth, daily active users, message volume, match rate, report frequency. Error rates and performance metrics must be monitored in real-time. Alerts must trigger for critical issues (high error rate, service unavailability). Analytics dashboard must be available to admin and stakeholders."
+      }
+    ],
+    "assumptions": [
+      "Users are primarily aged 18-28 and self-identify as having serious mental health conditions",
+      "Users have reliable internet access and email addresses for registration",
+      "Role-based relationship dynamics are consensual between all parties involved",
+      "The judgment-free environment is maintained through community guidelines rather than algorithmic filtering",
+      "MVP will launch with UK-only location support, with international expansion planned post-launch",
+      "No formal third-party age verification will be implemented for MVP (self-attestation only)",
+      "Users understand and accept the risks of meeting strangers online and take responsibility for their safety",
+      "The platform will not host explicit sexual content but will facilitate connections that may lead to such interactions off-platform",
+      "Moderation team will be available during UK business hours initially, with 24/7 coverage planned for scale",
+      "Mental health condition disclosure is optional and will not be used to restrict user access or features",
+      "The matching algorithm's role compatibility weights will be determined through user feedback and testing",
+      "WebSocket infrastructure will be managed through a dedicated service (e.g., Socket.io) rather than raw WebSockets",
+      "SQLite will be migrated to PostgreSQL or similar for production scalability",
+      "Users are responsible for verifying other users' identities and safety before meeting in person"
+    ],
+    "open_questions": [
+      "What is the exact definition of 'role compatibility' in the matching algorithm? Should certain roles be explicitly incompatible?",
+      "How will the platform handle users who may be in crisis or experiencing severe mental health episodes? Should there be crisis resources or referral mechanisms?",
+      "What is the process and timeline for moderation decisions? How quickly should reports be reviewed and acted upon?",
+      "Should the platform facilitate group conversations or only 1-on-1 messaging?",
+      "How will the platform handle users who misrepresent their age or role? What enforcement mechanisms are in place?",
+      "What is the business model? Is the platform free, freemium, or subscription-based? Will there be premium features?",
+      "Should there be a verification badge system for users who complete additional identity verification?",
+      "How will the platform handle users from outside the UK during MVP? Should they be blocked or allowed with disclaimers?",
+      "What are the specific message patterns that indicate predatory behavior? How will the detection system be trained?",
+      "Should the platform support video calling or only text messaging?",
+      "How will the platform handle users who violate community guidelines repeatedly? What is the escalation path?",
+      "Should there be a 'verified' or 'trusted' user status based on report history?",
+      "What happens to messages if a user is banned? Should they be deleted or preserved for legal purposes?",
+      "Should the platform allow anonymous reporting, or should reports be attributed to the reporter?",
+      "How will the platform balance the judgment-free environment with safety concerns around predatory behavior?"
+    ],
+    "tech_constraints": [
+      "Frontend must be built with React (Next.js) and Tailwind CSS",
+      "Backend must be built with Node.js REST API",
+      "Database must use SQLite for MVP (with migration path to PostgreSQL for production)",
+      "Database ORM must use Prisma",
+      "Real-time messaging must use WebSockets",
+      "Must be deployable on standard cloud platforms (AWS, GCP, Azure)",
+      "Must support HTTPS/TLS encryption",
+      "No external dating platform APIs or integrations (custom-built matching)",
+      "Email service required for authentication and notifications (e.g., SendGrid, AWS SES)",
+      "Analytics platform required for tracking metrics (e.g., Mixpanel, Segment)",
+      "CDN recommended for static asset delivery (e.g., Cloudflare, AWS CloudFront)"
+    ],
+    "references": []
+  },
+  "research_report": "# ACTIONABLE FEATURE SUGGESTIONS FOR MINDMATCH\n\n---\n\n## TABLE-STAKES FEATURES\n*(Must-have parity with competitors)*\n\n### 1. Dual-Mode Profile (Dating + Friendship)\n**What it is:** Users toggle between seeking romantic matches and platonic connections on the same profile.\n**Why it matters:** Hiki proves this is expected for ND communities; many neurodivergent users struggle with social isolation and may want friendship-first pathways. Removes friction of managing separate accounts.\n**Implementation:** Simple toggle in profile settings; separate match queues per mode; messaging works across both modes.\n**Inspired by:** Hiki\n\n### 2. Neurodivergence & Mental Health Filters\n**What it is:** Explicit checkboxes for ADHD, autism, BPD, depression, anxiety, bipolar disorder, etc. Users can filter matches by diagnosis/condition.\n**Why it matters:** 85% of ND users abandon mainstream apps because they can't filter for shared experience. This is table-stakes for credibility in this market.\n**Implementation:** Multi-select dropdown in profile setup; searchable filter on discovery page; optional privacy toggle (show/hide from public profile but use for matching).\n**Inspired by:** Hiki, Atypikoo\n\n### 3. Real-Time Messaging with Read Receipts & Typing Indicators\n**What it is:** WebSocket-based chat with online status, read receipts, and live typing indicators.\n**Why it matters:** Atypikoo users complain about messaging lag; Feeld users expect this as standard. Poor messaging = users bounce to WhatsApp/Discord (loses platform stickiness).\n**Implementation:** Leverage your Node.js/WebSocket architecture; include message history, block/report buttons, auto-delete option after 30 days.\n**Inspired by:** Feeld\n\n### 4. Transparent, Clear Pricing Model\n**What it is:** Upfront pricing with NO hidden micro-transactions. One clear tier or freemium model with explicit feature gates.\n**Why it matters:** Hiki's hidden costs are the #1 complaint. Users in this demographic are often financially vulnerable; trust is critical.\n**Implementation:** Display all costs at signup; no surprise charges; consider free core (matching + messaging) with optional premium (advanced filters, priority support).\n**Inspired by:** Atypikoo (as a counter to Hiki's failures)\n\n### 5. Profile Verification & Safety Features\n**What it is:** Photo verification, ID verification option, report/block functionality, community guidelines enforcement.\n**Why it matters:** Vulnerable populations (mental illness, neurodivergence) are targets for scams and predatory behavior. Feeld's moderation strength is a differentiator; you need parity.\n**Implementation:** Selfie verification on signup; optional government ID verification for trust badges; 24/7 moderation queue; one-click report with category (catfish, harassment, unsafe behavior).\n**Inspired by:** Feeld\n\n---\n\n## DIFFERENTIATORS\n*(Features that set MindMatch apart)*\n\n### 6. Role-Based Relationship Dynamics Framework\n**What it is:** Structured \"role\" selection system beyond traditional binary (dominant/submissive, caregiver/care-receiver, mentor/mentee, etc.) with explicit boundary-setting per role.\n**Why it matters:** No competitor offers this. Users with BPD, hypersexuality, and other conditions often seek specific dynamics (e.g., structured caregiver relationships). This directly addresses your target market's unmet need.\n**Implementation:** \n- Multi-select role picker during profile creation (e.g., \"I'm exploring: caregiver role, dominant role, mentee\")\n- Companion \"boundaries\" section per role (e.g., \"As caregiver, I need: clear communication about emotional capacity, weekly check-ins\")\n- Match algorithm weights role compatibility heavily\n- Example: User A selects \"caregiver role\" + BPD diagnosis; User B selects \"care-receiver role\" + BPD diagnosis → algorithm flags this as potentially unstable, suggests educational content instead\n**Inspired by:** Feeld's preference system, but mental-health-aware\n\n### 7. Diagnosis-Specific Matching Algorithm\n**What it is:** Matching logic that considers compatibility between specific mental health conditions, not just personality.\n**Why it matters:** BPD + BPD couples often struggle (shared emotional dysregulation). Hypersexuality + avoidant-attachment can be mismatched. This is the ONLY app addressing this gap.\n**Implementation:**\n- Collect structured data: primary diagnosis, secondary conditions, medication status (optional), therapy engagement level\n- Build compatibility matrix (e.g., BPD + secure attachment = higher compatibility; BPD + BPD = flag for educational content; hypersexuality + low libido = mismatch)\n- Show \"compatibility score\" with breakdown (e.g., \"68% match: shared ADHD, but different attachment styles\")\n- Include educational tooltips (e.g., \"Both BPD? Consider this resource on relational patterns\")\n**Inspired by:** Atypikoo's structured matching, but diagnosis-forward\n\n### 8. Guided Offline Meetup Coordination\n**What it is:** Built-in event creation, RSVP, and location-based group discovery with mental-health-aware safety features.\n**Why it matters:** Your entire value prop is bridging online→offline. No competitor has this. Users want structured, moderated in-person experiences.\n**Implementation:**\n- Users can create \"meetups\" (e.g., \"Coffee date in Manchester, March 15, 2-4pm, max 4 people, BPD/ADHD friendly\")\n- Meetup creator sets safety rules (e.g., \"public location only,\" \"no alcohol,\" \"first-time meeters must video-call first\")\n- RSVP system with attendance confirmation\n- Post-meetup feedback (rate experience, flag safety concerns)\n- Moderation: all meetups reviewed before posting; flagged if creator has safety reports\n- Geo-clustering: \"3 meetups happening this week in your area\"\n**Inspired by:** Gap analysis (Feeld has events but not mental-health-moderated; Hiki/Atypikoo have none)\n\n### 9. Mental Health Crisis Resources Integration\n**What it is:** In-app access to crisis hotlines, therapist directories, and peer support resources contextualized to user's conditions.\n**Why it matters:** Users with BPD, severe depression, etc. may be in crisis. Duty of care + user retention. No competitor addresses this.\n**Implementation:**\n- Floating \"Help\" button in app (always accessible)\n- Contextual resources: user selects their primary condition → shown relevant crisis lines (e.g., DBT skills for BPD, bipolar support groups)\n- Partner with NAMI, Crisis Text Line, local UK mental health orgs\n- Log access (don't force it) for user safety awareness\n**Inspired by:** Gap analysis (no competitor does this)\n\n### 10. Hypersexuality-Aware Matching & Boundaries\n**What it is:** Explicit checkbox for hypersexuality/compulsive sexuality; boundary-setting around sexual communication frequency, content type, and expectations.\n**Why it matters:** Your target market explicitly mentions hypersexuality. This is taboo on mainstream apps but essential here. Prevents mismatches (hypersexual user overwhelms asexual user).\n**Implementation:**\n- Profile question: \"Do you identify with hypersexuality or compulsive sexuality?\" (optional disclosure)\n- If yes: present boundary-setting modal (e.g., \"I prefer sexual communication: daily / weekly / only when meeting in person\")\n- Match algorithm flags mismatches (hypersexual + asexual = low compatibility, suggest as friends instead)\n- Messaging filter: users can opt-in to \"sexual content warnings\" (e.g., blurred explicit messages until confirmed)\n**Inspired by:** Gap analysis (no competitor addresses this; Feeld is kink-positive but not condition-aware)\n\n---\n\n## DELIGHTERS\n*(Unexpected features that create loyalty)*\n\n### 11. Peer Support Circles (Condition-Specific Moderated Groups)\n**What it is:** In-app groups for specific diagnoses (e.g., \"BPD Support Circle,\" \"ADHD Dating Tips\") moderated by trained peer facilitators and licensed therapists.\n**Why it matters:** Creates community beyond matching. Users stay in app for support, not just dating. Builds brand loyalty and positions MindMatch as a holistic platform.\n**Implementation:**\n- Moderated discussion boards per condition\n- Weekly prompts (e.g., \"How do you manage emotional dysregulation on dates?\")\n- Monthly live Q&As with therapists (video or audio)\n- Peer moderators (trained users) earn badges/recognition\n- Strict moderation: no toxic positivity, no medical advice, supportive tone enforced\n**Inspired by:** Reddit/Discord communities that users currently use; brings that value in-app\n\n### 12. \"Compatibility Prep\" Guided Conversations\n**What it is:** AI-suggested conversation starters and discussion guides tailored to shared conditions and role dynamics.\n**Why it matters:** Neurodivergent users often struggle with conversation initiation and small talk. This removes friction and increases match conversion.\n**Implementation:**\n- After match, show optional \"conversation starter pack\" (e.g., \"You both have ADHD. Try: 'What's one thing you hyperfocus on?' or 'How do you manage time blindness?'\")\n- Deeper: guided conversation flow for role-based dynamics (e.g., if both selected caregiver role, suggest: \"Let's talk about what support looks like to you\")\n- No forced use; just suggestions\n- Track which starters lead to longest conversations (A/B test)\n**Inspired by:** Atypikoo's educational approach; Feeld's vibe-matching philosophy\n\n### 13. Medication & Therapy Status Transparency (Optional)\n**What it is:** Optional fields: \"Currently on medication (yes/no/prefer not to say),\" \"In therapy (yes/no),\" \"Therapy type\" (DBT, CBT, psychodynamic, etc.).\n**Why it matters:** Users with serious mental illness often want partners who are actively managing their health. This signals stability and commitment to recovery.\n**Implementation:**\n- Non-judgmental framing: \"Share your treatment approach (optional, for compatibility)\"\n- Privacy-first: toggle visibility per field\n- Filter option: \"Show me people actively in therapy\"\n- No shaming language (e.g., not taking meds is not a dealbreaker, just a data point)\n**Inspired by:** Gap analysis (no competitor tracks this; highly relevant for your demographic)\n\n### 14. \"Relationship Readiness\" Self-Assessment Tool\n**What it is:** Pre-match quiz assessing user's current emotional capacity, attachment style, and relationship goals. Results inform match recommendations and set expectations.\n**Why it matters:** Prevents users in crisis from making poor matches. Shows you understand mental health complexity. Reduces regretful matches.\n**Implementation:**\n- Optional 10-question quiz on signup or before first match\n- Questions: \"How stable is your mental health right now? (1-10),\" \"What's your primary attachment style?,\" \"Are you seeking serious relationship or casual dating?\"\n- Results: color-coded readiness score (green/yellow/red)\n- Red = suggested resources before matching; yellow = matched with similar readiness level; green = all matches available\n- Can retake quarterly\n**Inspired by:** Atypikoo's structured approach; gap analysis (no competitor assesses readiness)\n\n### 15. Anonymous Feedback Loop Post-Meetup\n**What it is:** After offline meetup, both users rate experience anonymously and can flag safety concerns. Data informs safety score and moderation.\n**Why it matters:** Builds trust in offline experience. Creates accountability for in-person behavior. Unique to your platform.\n**Implementation:**\n- Post-meetup survey (3 days later): \"How did it go? (Great / OK / Not for me),\" \"Would you meet again?,\" \"Any safety concerns?\"\n- Safety flag option: report harassment, misrepresentation, boundary violations\n- Flagged users reviewed; repeated flags → account suspension\n- Aggregate data: users with high \"great meetup\" ratings get priority in recommendations\n**Inspired by:** Gap analysis (Feeld has events but no post-event accountability)\n\n---\n\n## GAPS (Things No Competitor Does Well)\n\n### 16. Neurodivergent-Optimized UX (Sensory Accessibility)\n**What it is:** Dark mode as default, reduced animations, high-contrast text, large font options, alt text for all images, no auto-play videos, minimal notification spam.\n**Why it matters:** Many ND users (especially autism, ADHD) have sensory sensitivities. Mainstream apps and even Hiki/Atypikoo don't prioritize this. Accessibility = market advantage.\n**Implementation:**\n- Dark mode toggle on login\n- Settings: \"Reduce animations\" (disables swipe transitions, fades)\n- Settings: \"Accessibility mode\" (larger text, higher contrast, no videos, text-only profiles option)\n- All images require alt text (enforced during profile upload)\n- No autoplay; all media requires explicit click\n- Notification settings: disable all non-essential notifications by default\n**Inspired by:** Gap analysis (no competitor prioritizes ND sensory needs)\n\n### 17. Structured Onboarding for Mental Health Disclosure\n**What it is:** Step-by-step, non-judgmental guide helping users decide what to disclose, when, and how.\n**Why it matters:** Users with stigmatized conditions (BPD, hypersexuality) fear rejection. Good onboarding reduces anxiety and increases honest profiles.\n**Implementation:**\n- Onboarding flow: \"Sharing your story\"\n- Step 1: \"What would you like potential matches to know about you?\" (optional, not mandatory)\n- Step 2: \"When do you want to share this? (in profile / after matching / on first message / in person)\"\n- Step 3: \"Here's how others with [condition] describe themselves\" (examples of honest, non-stigmatizing language)\n- Step 4: \"Preview your profile as others see it\"\n- Tone: \"Your truth matters. Share what feels safe.\"\n**Inspired by:** Gap analysis (Hiki/Atypikoo assume disclosure; Feeld doesn't address mental health specifically)\n\n### 18. Geographic Expansion Roadmap (UK-First, Then Scalable)\n**What it is:** Built-in support for multiple countries, time zones, and local resources (crisis lines, therapist directories, meetup cultures).\n**Why it matters:** Atypikoo and Hiki are geographically limited. Your architecture should scale internationally from day one, but launch UK-first to build credibility.\n**Implementation:**\n- Backend: store user location as (country, region, city); support multiple languages from v1\n- Frontend: geo-specific crisis resources (e.g., if UK user: show Samaritans; if US user: show 988 Suicide & Crisis Lifeline)\n- Meetup features: respect local cultures (e.g., UK pub meetups vs. US coffee shop norms)\n- Phase 1: UK only\n- Phase 2: Ireland, Nordic countries (similar healthcare systems, English-speaking)\n- Phase 3: US, Canada\n- Phase 4: EU (requires GDPR compliance, multi-language support)\n**Inspired by:** Your stated UK-first launch strategy + Atypikoo's multi-language approach\n\n### 19. Therapist/Counselor Directory Integration\n**What it is:** Curated list of therapists specializing in relationship dynamics, neurodivergence, and mental illness. Users can find providers and link to profiles (optional).\n**Why it matters:** Couples therapy is often needed for successful non-traditional relationships. No competitor offers this. Positions you as holistic mental health partner.\n**Implementation:**\n- Partner with therapist networks (e.g., Psychology Today, BetterHelp, local UK counseling associations)\n- Directory: searchable by specialty (e.g., \"BPD couples therapy,\" \"ADHD-aware counseling,\" \"alternative relationship dynamics\")\n- Optional link: therapists can add their profile to MindMatch (verified), appear in directory\n- Users can note \"I'm working with a therapist\" (builds trust signal)\n- Referral partnership: MindMatch gets small % of therapy bookings (ethical monetization)\n**Inspired by:** Gap analysis (no dating app does this; huge opportunity)\n\n### 20. Relapse/Crisis Prevention Tools\n**What it is:** Users can set \"safety plans\" (contacts to reach out to, coping strategies) accessible in-app during crisis moments.\n**Why it matters:** Users with serious mental illness may spiral during dating stress. Providing in-app resources reduces harm and positions you as a responsible platform.\n**Implementation:**\n- Optional \"Safety Plan\" section (inspired by DBT/crisis planning)\n- Fields: \"When I'm struggling, I will: [contact therapist, call crisis line, text trusted friend]\"\n- Trigger log: \"Dating-related triggers for me\" (e.g., rejection, abandonment fears)\n- One-click access during crisis: \"I'm struggling right now\" button → shows safety plan + crisis resources\n- No data collection on triggers (privacy-first)\n**Inspired by:** Gap analysis (no competitor addresses crisis prevention; essential for your demographic)\n\n---\n\n## SUMMARY TABLE\n\n| Category | Feature | Why It Matters | Competitor",
+  "project_plan": {
+    "epics": [
+      {
+        "id": "E1",
+        "title": "User Authentication & Profile System",
+        "stories": [
+          {
+            "id": "S1.1",
+            "title": "User Registration & Authentication",
+            "description": "Complete user signup, login, and email verification system",
+            "acceptance_criteria": [
+              "Users can register with email/password",
+              "Email verification required",
+              "Password reset functionality",
+              "JWT-based session management"
+            ],
+            "tasks": [
+              {
+                "id": "T1.1.1",
+                "title": "Backend - Auth API & Email Verification",
+                "description": "Registration, login, password reset APIs with SendGrid integration",
+                "estimated_hours": 20,
+                "dependencies": [],
+                "priority": "high"
+              },
+              {
+                "id": "T1.1.2",
+                "title": "Frontend - Auth Forms & Flow",
+                "description": "Registration, login, password reset forms with validation",
+                "estimated_hours": 16,
+                "dependencies": [
+                  "T1.1.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S1.2",
+            "title": "Profile Creation with Role System",
+            "description": "User profiles with immutable roles, bio, interests, and MBTI assessment",
+            "acceptance_criteria": [
+              "Profile with permanent role selection",
+              "MBTI personality quiz",
+              "Custom interests management",
+              "Location and bio fields"
+            ],
+            "tasks": [
+              {
+                "id": "T1.2.1",
+                "title": "Backend - Profile & MBTI Data Models",
+                "description": "Prisma schema for profiles, roles, MBTI questions and scoring logic",
+                "estimated_hours": 18,
+                "dependencies": [
+                  "T1.1.1"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T1.2.2",
+                "title": "Backend - Profile & Assessment APIs",
+                "description": "Profile CRUD, MBTI quiz endpoints, interests management",
+                "estimated_hours": 22,
+                "dependencies": [
+                  "T1.2.1"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T1.2.3",
+                "title": "Frontend - Profile Creation & MBTI Quiz",
+                "description": "Multi-step profile form, role selection, MBTI quiz interface",
+                "estimated_hours": 28,
+                "dependencies": [
+                  "T1.2.2"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S1.3",
+            "title": "Photo Management System",
+            "description": "Photo upload with privacy controls based on match status",
+            "acceptance_criteria": [
+              "Photo upload with validation",
+              "Privacy controls hide photos until matched",
+              "Multiple photo support"
+            ],
+            "tasks": [
+              {
+                "id": "T1.3.1",
+                "title": "Backend - Photo Upload & Privacy Logic",
+                "description": "File upload API, CDN integration, match-based visibility rules",
+                "estimated_hours": 20,
+                "dependencies": [
+                  "T1.2.2"
+                ],
+                "priority": "medium"
+              },
+              {
+                "id": "T1.3.2",
+                "title": "Frontend - Photo Upload & Gallery",
+                "description": "Drag-drop upload, photo cropping, gallery with privacy indicators",
+                "estimated_hours": 16,
+                "dependencies": [
+                  "T1.3.1"
+                ],
+                "priority": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E2",
+        "title": "Matching & Discovery System",
+        "stories": [
+          {
+            "id": "S2.1",
+            "title": "Multi-Factor Matching Algorithm",
+            "description": "Compatibility algorithm using roles, interests, MBTI, and location",
+            "acceptance_criteria": [
+              "Role compatibility scoring",
+              "Interest keyword matching",
+              "MBTI compatibility",
+              "Location-based grouping",
+              "Configurable algorithm weights"
+            ],
+            "tasks": [
+              {
+                "id": "T2.1.1",
+                "title": "Backend - Matching Algorithm Core",
+                "description": "Compatibility scoring with role, interest, MBTI, location factors",
+                "estimated_hours": 32,
+                "dependencies": [
+                  "T1.2.2"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T2.1.2",
+                "title": "Backend - Matching API & Admin Config",
+                "description": "Get matches endpoint, algorithm weight configuration for admins",
+                "estimated_hours": 16,
+                "dependencies": [
+                  "T2.1.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S2.2",
+            "title": "Swiping Interface & Match Management",
+            "description": "Tinder-style swipe interface with match detection and history",
+            "acceptance_criteria": [
+              "Smooth swipe animations",
+              "Mutual match detection",
+              "Match notifications",
+              "Match history view"
+            ],
+            "tasks": [
+              {
+                "id": "T2.2.1",
+                "title": "Backend - Swipe Logic & Match Detection",
+                "description": "Record swipes, detect mutual matches, match history API",
+                "estimated_hours": 16,
+                "dependencies": [
+                  "T2.1.2"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T2.2.2",
+                "title": "Frontend - Swipe Cards & Match UI",
+                "description": "Animated swipe cards, match notifications, match list interface",
+                "estimated_hours": 24,
+                "dependencies": [
+                  "T2.2.1",
+                  "T1.2.3"
+                ],
+                "priority": "high"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E3",
+        "title": "Messaging System",
+        "stories": [
+          {
+            "id": "S3.1",
+            "title": "Asymmetric Messaging Core",
+            "description": "Message system allowing contact without mutual swipe",
+            "acceptance_criteria": [
+              "Send messages without mutual match",
+              "Message history preservation",
+              "No message limits"
+            ],
+            "tasks": [
+              {
+                "id": "T3.1.1",
+                "title": "Backend - Message Data Model & API",
+                "description": "Message schema, conversation threading, send/retrieve endpoints",
+                "estimated_hours": 20,
+                "dependencies": [
+                  "T1.1.1"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T3.1.2",
+                "title": "Frontend - Basic Message Interface",
+                "description": "Message list, input components, conversation view",
+                "estimated_hours": 16,
+                "dependencies": [
+                  "T3.1.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S3.2",
+            "title": "Real-Time WebSocket Messaging",
+            "description": "Live messaging with typing indicators and read receipts",
+            "acceptance_criteria": [
+              "Real-time message delivery",
+              "Typing indicators",
+              "Read receipts",
+              "Connection handling"
+            ],
+            "tasks": [
+              {
+                "id": "T3.2.1",
+                "title": "Backend - WebSocket Server & Real-Time Logic",
+                "description": "Socket.io server, live message delivery, typing indicators, presence",
+                "estimated_hours": 30,
+                "dependencies": [
+                  "T3.1.1"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T3.2.2",
+                "title": "Frontend - WebSocket Client & Real-Time UI",
+                "description": "Socket.io client, live updates, typing indicators, reconnection logic",
+                "estimated_hours": 22,
+                "dependencies": [
+                  "T3.2.1",
+                  "T3.1.2"
+                ],
+                "priority": "high"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E4",
+        "title": "Safety & Moderation System",
+        "stories": [
+          {
+            "id": "S4.1",
+            "title": "User Safety Controls",
+            "description": "Blocking, reporting, and privacy enforcement",
+            "acceptance_criteria": [
+              "Block/unblock users",
+              "Report users with categories",
+              "Privacy enforcement",
+              "Immediate blocking effect"
+            ],
+            "tasks": [
+              {
+                "id": "T4.1.1",
+                "title": "Backend - Blocking & Reporting System",
+                "description": "Block/unblock API, report submission, privacy filter integration",
+                "estimated_hours": 22,
+                "dependencies": [
+                  "T1.1.1"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T4.1.2",
+                "title": "Frontend - Safety UI Components",
+                "description": "Block buttons, report forms, blocked users management",
+                "estimated_hours": 14,
+                "dependencies": [
+                  "T4.1.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S4.2",
+            "title": "Automated Safety Detection",
+            "description": "Pattern analysis for predatory behavior and age discrepancies",
+            "acceptance_criteria": [
+              "Message pattern analysis",
+              "Age discrepancy detection",
+              "Automated flagging",
+              "Manual review workflow"
+            ],
+            "tasks": [
+              {
+                "id": "T4.2.1",
+                "title": "Backend - Detection Algorithms & Moderation Queue",
+                "description": "NLP pattern analysis, age discrepancy tracking, automated flagging system",
+                "estimated_hours": 32,
+                "dependencies": [
+                  "T3.2.1",
+                  "T4.1.1"
+                ],
+                "priority": "medium"
+              },
+              {
+                "id": "T4.2.2",
+                "title": "Backend - Admin Moderation APIs",
+                "description": "Admin authentication, report review, user management, ban actions",
+                "estimated_hours": 18,
+                "dependencies": [
+                  "T4.2.1"
+                ],
+                "priority": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E5",
+        "title": "Admin Dashboard & User Experience",
+        "stories": [
+          {
+            "id": "S5.1",
+            "title": "Admin Dashboard",
+            "description": "Moderation interface for reviewing reports and managing users",
+            "acceptance_criteria": [
+              "Admin authentication",
+              "Report review interface",
+              "User management",
+              "Algorithm configuration"
+            ],
+            "tasks": [
+              {
+                "id": "T5.1.1",
+                "title": "Frontend - Admin Dashboard Interface",
+                "description": "Admin login, report review, user management, moderation statistics",
+                "estimated_hours": 24,
+                "dependencies": [
+                  "T4.2.2"
+                ],
+                "priority": "medium"
+              },
+              {
+                "id": "T5.1.2",
+                "title": "Frontend - Algorithm Configuration UI",
+                "description": "Interface to adjust matching weights and test algorithm changes",
+                "estimated_hours": 12,
+                "dependencies": [
+                  "T2.1.2",
+                  "T5.1.1"
+                ],
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "id": "S5.2",
+            "title": "Onboarding & Responsive Design",
+            "description": "Streamlined onboarding flow and mobile-responsive interface",
+            "acceptance_criteria": [
+              "5-minute onboarding flow",
+              "Progress tracking",
+              "Mobile responsiveness",
+              "Touch optimization"
+            ],
+            "tasks": [
+              {
+                "id": "T5.2.1",
+                "title": "Frontend - Onboarding Flow Integration",
+                "description": "Multi-step onboarding with progress tracking and state management",
+                "estimated_hours": 20,
+                "dependencies": [
+                  "T1.2.3",
+                  "T1.3.2"
+                ],
+                "priority": "high"
+              },
+              {
+                "id": "T5.2.2",
+                "title": "Frontend - Responsive Design & Mobile Optimization",
+                "description": "Tailwind responsive system, mobile navigation, touch interactions",
+                "estimated_hours": 24,
+                "dependencies": [
+                  "T5.2.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S5.3",
+            "title": "Notifications & Account Management",
+            "description": "Notification system and account deletion features",
+            "acceptance_criteria": [
+              "In-app and email notifications",
+              "Notification preferences",
+              "Account deletion",
+              "Data export"
+            ],
+            "tasks": [
+              {
+                "id": "T5.3.1",
+                "title": "Backend - Notification & Account Management",
+                "description": "Notification service, email integration, account deletion, data export",
+                "estimated_hours": 18,
+                "dependencies": [
+                  "T3.2.1",
+                  "T2.2.1"
+                ],
+                "priority": "medium"
+              },
+              {
+                "id": "T5.3.2",
+                "title": "Frontend - Notifications & Settings UI",
+                "description": "Notification UI, preferences, account settings, deletion flow",
+                "estimated_hours": 12,
+                "dependencies": [
+                  "T5.3.1"
+                ],
+                "priority": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E6",
+        "title": "Infrastructure & Deployment",
+        "stories": [
+          {
+            "id": "S6.1",
+            "title": "Database & API Infrastructure",
+            "description": "Database setup, API architecture, and documentation",
+            "acceptance_criteria": [
+              "SQLite with Prisma ORM",
+              "RESTful API design",
+              "OpenAPI documentation",
+              "Migration system"
+            ],
+            "tasks": [
+              {
+                "id": "T6.1.1",
+                "title": "Backend - Database Schema & Migration System",
+                "description": "Complete Prisma schema, migration workflow, indexing optimization",
+                "estimated_hours": 16,
+                "dependencies": [],
+                "priority": "high"
+              },
+              {
+                "id": "T6.1.2",
+                "title": "Backend - API Architecture & Documentation",
+                "description": "Express routing, OpenAPI docs, error handling, rate limiting",
+                "estimated_hours": 18,
+                "dependencies": [
+                  "T6.1.1"
+                ],
+                "priority": "high"
+              }
+            ]
+          },
+          {
+            "id": "S6.2",
+            "title": "Production Deployment",
+            "description": "Cloud deployment, monitoring, and backup systems",
+            "acceptance_criteria": [
+              "Cloud deployment setup",
+              "Monitoring and logging",
+              "Backup and recovery",
+              "CI/CD pipeline"
+            ],
+            "tasks": [
+              {
+                "id": "T6.2.1",
+                "title": "Backend - Production Environment & Monitoring",
+                "description": "Cloud deployment, monitoring setup, error tracking, performance metrics",
+                "estimated_hours": 14,
+                "dependencies": [
+                  "T6.1.2"
+                ],
+                "priority": "medium"
+              },
+              {
+                "id": "T6.2.2",
+                "title": "Backend - Backup & CI/CD Pipeline",
+                "description": "Automated backups, disaster recovery, deployment automation",
+                "estimated_hours": 8,
+                "dependencies": [
+                  "T6.2.1"
+                ],
+                "priority": "medium"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "team_id": "frontend",
+        "team_name": "Frontend Development Team",
+        "epics": [
+          "E1",
+          "E2",
+          "E4",
+          "E5"
+        ],
+        "model_tier": "code"
+      },
+      {
+        "team_id": "backend",
+        "team_name": "Backend Development Team",
+        "epics": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E6"
+        ],
+        "model_tier": "code"
+      }
+    ],
+    "sprint_count": 5,
+    "current_sprint": 1
+  },
+  "current_sprint": 1,
+  "max_sprints": 5,
+  "team_reports": [
+    "docs/team_backend_sprint_1.md"
+  ],
+  "gate_result": null,
+  "completed": false,
+  "cost_log": [
+    {
+      "sprint_number": 0,
+      "crew_name": "BA Elicitation",
+      "team_id": "",
+      "start_time": 1777863893.389844,
+      "end_time": 1777863945.1895037,
+      "duration_seconds": 51.799659729003906,
+      "input_tokens": 6602,
+      "output_tokens": 4721,
+      "success": true,
+      "error": ""
+    },
+    {
+      "sprint_number": 0,
+      "crew_name": "Product Research",
+      "team_id": "",
+      "start_time": 1777863958.3723562,
+      "end_time": 1777864022.9343493,
+      "duration_seconds": 64.56199312210083,
+      "input_tokens": 36107,
+      "output_tokens": 5543,
+      "success": true,
+      "error": ""
+    },
+    {
+      "sprint_number": 0,
+      "crew_name": "Project Planning",
+      "team_id": "",
+      "start_time": 1777864031.501526,
+      "end_time": 1777864197.5049965,
+      "duration_seconds": 166.0034704208374,
+      "input_tokens": 26362,
+      "output_tokens": 11854,
+      "success": true,
+      "error": ""
+    },
+    {
+      "sprint_number": 1,
+      "crew_name": "Dev Team",
+      "team_id": "frontend",
+      "start_time": 1777864207.2101295,
+      "end_time": 1777864442.425351,
+      "duration_seconds": 235.2152214050293,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "success": false,
+      "error": "Invalid response from LLM call - None or empty."
+    },
+    {
+      "sprint_number": 1,
+      "crew_name": "Dev Team",
+      "team_id": "backend",
+      "start_time": 1777864443.0662003,
+      "end_time": 1777865020.6178207,
+      "duration_seconds": 577.5516204833984,
+      "input_tokens": 1833240,
+      "output_tokens": 103540,
+      "success": true,
+      "error": ""
+    },
+    {
+      "sprint_number": 1,
+      "crew_name": "TPM Merge",
+      "team_id": "",
+      "start_time": 1777865029.0525007,
+      "end_time": 1777865092.7213778,
+      "duration_seconds": 63.66887712478638,
+      "input_tokens": 18011,
+      "output_tokens": 8138,
+      "success": true,
+      "error": ""
+    },
+    {
+      "sprint_number": 1,
+      "crew_name": "Retrospective",
+      "team_id": "",
+      "start_time": 1777865101.068962,
+      "end_time": 1777865130.2834816,
+      "duration_seconds": 29.214519500732422,
+      "input_tokens": 10652,
+      "output_tokens": 1095,
+      "success": true,
+      "error": ""
+    }
+  ],
+  "completed_task_ids": [
+    "T1.1.1",
+    "T1.1.2",
+    "T1.2.1",
+    "T1.2.2"
+  ],
+  "lateral_messages": [],
+  "current_sprint_task_ids": [
+    "T1.1.1",
+    "T1.1.2",
+    "T1.2.1",
+    "T1.2.2"
+  ],
+  "last_retro": {
+    "sprint_number": 1,
+    "tasks_completed": 0,
+    "tasks_failed": 1,
+    "cost_metrics": {
+      "total_input_tokens": 1851251,
+      "total_output_tokens": 111678,
+      "estimated_cost_usd": 1.93,
+      "cost_per_agent": {}
+    },
+    "bottlenecks": [
+      {
+        "agent_role": "Dev Team (Team frontend)",
+        "issue": "Frontend team failed with invalid LLM response - no output generated. This team was unable to contribute to Sprint 1 deliverables.",
+        "recommendation": "Investigate LLM integration issues for frontend team. Implement error handling and retry mechanisms for LLM calls. Ensure proper response validation before processing. Consider fallback mechanisms or manual intervention protocols for failed LLM calls."
+      },
+      {
+        "agent_role": "Dev Team (Team backend)",
+        "issue": "Backend team identified 7 critical and high-severity issues in code review: route ordering bug, missing authorization, MBTI calculation error, missing input validation, token security vulnerability, assessment validation gaps, and weak error handling. These blockers prevent Sprint 1 completion and frontend integration.",
+        "recommendation": "Immediately prioritize fixing the 3 critical/high issues (route ordering, auth middleware, MBTI calculation) within 24 hours. Allocate dedicated resources to issue resolution. Implement daily standup for issue tracking. Establish clear definition of 'done' before Sprint 1 closure. Consider pairing for critical fixes."
+      },
+      {
+        "agent_role": "TPM Merge (Team N/A)",
+        "issue": "TPM team completed merge tasks successfully, but backend blockers prevent effective consolidation of deliverables. Cannot merge incomplete or broken backend features into main branch.",
+        "recommendation": "Coordinate with backend team on issue resolution timeline. Prepare merge pipelines and validation checks. Schedule post-fix verification testing before merge approval. Establish clear acceptance criteria aligned with issue resolutions."
+      }
+    ],
+    "cpm_analysis": {
+      "critical_path": [
+        "Dev Team (Team backend) - Authentication Service Implementation",
+        "Dev Team (Team backend) - Profile Management & MBTI Assessment Services",
+        "Critical Issue #1: Route Ordering Bug Fix",
+        "Critical Issue #3: MBTI Calculation Error Fix",
+        "TPM Merge - Consolidation and Integration"
+      ],
+      "total_critical_path_duration": 876.5,
+      "slack_tasks": [
+        "Dev Team (Team frontend) - FAILED (no slack, completely blocked)",
+        "Medium/Low severity issues (can be deferred to Sprint 2)"
+      ]
+    },
+    "improvements": [
+      "Implement mandatory security review checklist before code merge to catch authorization and validation issues earlier in development cycle",
+      "Establish automated testing for critical paths including route ordering validation, authentication enforcement, and MBTI calculation verification against reference data",
+      "Create mock API services for frontend team to prevent blocking while backend resolves critical issues in parallel development",
+      "Implement daily standup focused on critical blocker resolution with clear 24-hour resolution targets for issues blocking cross-team dependencies",
+      "Add comprehensive input validation framework at service layer with standardized error messages to prevent data integrity issues across all services",
+      "Establish code review gates requiring peer review and security sign-off before merge, particularly for routes, authentication, and calculation logic",
+      "Create clear API contracts and documentation before sprint start to prevent misalignment between frontend and backend implementations",
+      "Implement automated security scanning and Bearer token format validation in CI/CD pipeline to catch authentication issues early"
+    ],
+    "lessons_learned": [
+      "Critical issues discovered in code review indicate strong quality processes, but issues should have been caught during development through pair programming or test-driven development",
+      "Route ordering bugs in Express.js are preventable with automated route conflict detection or explicit route priority testing - consider adding linting rules",
+      "Missing authorization on endpoints is a common security vulnerability - implement authorization checklist as part of definition of done for all API endpoints",
+      "MBTI calculation errors highlight importance of reference data validation and property-based testing for complex business logic - test against known good outputs",
+      "Input validation gaps across multiple services suggest need for centralized validation framework rather than per-service implementation to ensure consistency",
+      "Frontend team blockage due to backend issues demonstrates critical importance of establishing mock APIs and clear API contracts early to enable parallel development",
+      "Token security vulnerabilities in authentication services require security-focused code review and threat modeling before implementation - consider security spike in Sprint 0",
+      "Assessment validation gaps (incomplete submission acceptance) indicate need for end-to-end integration testing and user story acceptance criteria validation during development",
+      "Extending sprint to fix critical issues is preferable to shipping broken functionality - establish clear quality gates before sprint completion",
+      "Cross-team dependencies must be explicitly mapped and tracked - use dependency matrix and critical path analysis to identify integration risks early in sprint planning"
+    ]
+  },
+  "reviewer_rejections": [],
+  "id": "c125d2f3-3b4b-4984-8dba-0252ce147d19"
+}

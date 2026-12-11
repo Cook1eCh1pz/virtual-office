@@ -1,0 +1,866 @@
+{
+  "epics": [
+    {
+      "id": "E1",
+      "title": "User Authentication & Account Management",
+      "stories": [
+        {
+          "id": "S1.1",
+          "title": "User Registration System",
+          "description": "Enable users to create accounts with email validation and security requirements",
+          "acceptance_criteria": [
+            "Users can register with email and password",
+            "Email validation is performed during signup",
+            "Password meets minimum security requirements",
+            "Users cannot register with duplicate email addresses",
+            "Registration flow is mobile-responsive"
+          ],
+          "tasks": [
+            {
+              "id": "T1.1.1",
+              "title": "Design registration API endpoints",
+              "description": "Create POST /auth/register endpoint with email validation logic",
+              "estimated_hours": 16,
+              "dependencies": [],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.2",
+              "title": "Implement password hashing with bcrypt",
+              "description": "Add secure password hashing and validation rules",
+              "estimated_hours": 12,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.3",
+              "title": "Build React registration form",
+              "description": "Create registration UI with validation and error handling",
+              "estimated_hours": 20,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.4",
+              "title": "Create email verification system",
+              "description": "Implement token generation and email verification flow",
+              "estimated_hours": 16,
+              "dependencies": ["T1.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.1.5",
+              "title": "Add duplicate email prevention",
+              "description": "Database constraints and validation for unique emails",
+              "estimated_hours": 8,
+              "dependencies": ["T1.1.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.1.6",
+              "title": "Implement mobile-responsive registration UI",
+              "description": "Optimize registration form for mobile devices with progress indicators",
+              "estimated_hours": 8,
+              "dependencies": ["T1.1.3"],
+              "priority": "medium"
+            }
+          ]
+        },
+        {
+          "id": "S1.2",
+          "title": "User Authentication & Session Management",
+          "description": "Secure login system with JWT tokens and session handling",
+          "acceptance_criteria": [
+            "Users can log in with email and password",
+            "JWT tokens are generated and validated",
+            "Session management handles token refresh",
+            "Password reset functionality works",
+            "Logout invalidates tokens"
+          ],
+          "tasks": [
+            {
+              "id": "T1.2.1",
+              "title": "Build login API with JWT",
+              "description": "Create login endpoint with JWT token generation and refresh logic",
+              "estimated_hours": 20,
+              "dependencies": ["T1.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.2",
+              "title": "Create React login form",
+              "description": "Build login UI with remember me and password reset options",
+              "estimated_hours": 16,
+              "dependencies": ["T1.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.3",
+              "title": "Implement secure session management",
+              "description": "Add token validation middleware and session handling",
+              "estimated_hours": 12,
+              "dependencies": ["T1.2.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T1.2.4",
+              "title": "Add logout functionality",
+              "description": "Implement logout with token invalidation",
+              "estimated_hours": 8,
+              "dependencies": ["T1.2.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.2.5",
+              "title": "Build password reset flow",
+              "description": "Create password reset with email tokens",
+              "estimated_hours": 4,
+              "dependencies": ["T1.1.4"],
+              "priority": "medium"
+            }
+          ]
+        },
+        {
+          "id": "S1.3",
+          "title": "Account Settings & Profile Management",
+          "description": "User settings dashboard with privacy controls and preferences",
+          "acceptance_criteria": [
+            "Users can access settings to edit profile information",
+            "Users can change password",
+            "Users can toggle notifications on/off",
+            "Privacy settings are configurable",
+            "Blocked users can be managed"
+          ],
+          "tasks": [
+            {
+              "id": "T1.3.1",
+              "title": "Design user settings API endpoints",
+              "description": "Create GET/PUT /user/settings API endpoints",
+              "estimated_hours": 12,
+              "dependencies": ["T1.2.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.2",
+              "title": "Build settings dashboard React component",
+              "description": "Create settings UI with navigation and form controls",
+              "estimated_hours": 20,
+              "dependencies": ["T1.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.3",
+              "title": "Implement password change functionality",
+              "description": "Add password change with current password verification",
+              "estimated_hours": 16,
+              "dependencies": ["T1.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.4",
+              "title": "Create privacy settings toggles",
+              "description": "Build UI for photo visibility and condition disclosure settings",
+              "estimated_hours": 16,
+              "dependencies": ["T1.3.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T1.3.5",
+              "title": "Add notification preferences management",
+              "description": "Create notification settings UI and backend logic",
+              "estimated_hours": 12,
+              "dependencies": ["T1.3.2"],
+              "priority": "low"
+            },
+            {
+              "id": "T1.3.6",
+              "title": "Implement blocked users list management",
+              "description": "Create interface for viewing and managing blocked users",
+              "estimated_hours": 4,
+              "dependencies": ["T1.3.2"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S1.4",
+          "title": "Account Deletion & Data Management",
+          "description": "GDPR-compliant account deletion and data export functionality",
+          "acceptance_criteria": [
+            "Users can request account deletion",
+            "Deletion requires confirmation",
+            "User data is properly anonymized",
+            "Data export is available",
+            "Grace period is implemented"
+          ],
+          "tasks": [
+            {
+              "id": "T1.4.1",
+              "title": "Design account deletion API",
+              "description": "Create account deletion workflow with confirmation",
+              "estimated_hours": 16,
+              "dependencies": ["T1.3.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T1.4.2",
+              "title": "Implement data anonymization logic",
+              "description": "Create logic to anonymize user data for deleted accounts",
+              "estimated_hours": 20,
+              "dependencies": ["T1.4.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T1.4.3",
+              "title": "Build account deletion UI",
+              "description": "Create deletion interface with confirmation steps and warnings",
+              "estimated_hours": 12,
+              "dependencies": ["T1.4.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T1.4.4",
+              "title": "Create data export functionality",
+              "description": "Implement GDPR-compliant data export feature",
+              "estimated_hours": 8,
+              "dependencies": ["T1.4.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T1.4.5",
+              "title": "Add deletion confirmation email",
+              "description": "Create email confirmation and grace period logic",
+              "estimated_hours": 4,
+              "dependencies": ["T1.4.2"],
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "User Profiles & Role System",
+      "stories": [
+        {
+          "id": "S2.1",
+          "title": "Profile Creation & Role Selection",
+          "description": "Core profile system with permanent role selection and profile information",
+          "acceptance_criteria": [
+            "Users select a single permanent role during onboarding",
+            "Profile includes age, role, location, interests, MBTI type, and bio",
+            "All profile fields are editable except role",
+            "Bio has character limit",
+            "Location is stored at city/area level"
+          ],
+          "tasks": [
+            {
+              "id": "T2.1.1",
+              "title": "Design profile data model",
+              "description": "Create database schema for profiles with role constraints and validation",
+              "estimated_hours": 20,
+              "dependencies": ["T1.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.2",
+              "title": "Create role selection UI",
+              "description": "Build role selection interface with descriptions and permanent selection warning",
+              "estimated_hours": 24,
+              "dependencies": ["T2.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.3",
+              "title": "Build profile creation API endpoints",
+              "description": "Create API endpoints for profile creation with role validation",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T2.1.4",
+              "title": "Implement bio editor",
+              "description": "Create bio editor with character limits and formatting",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.1.5",
+              "title": "Add location input",
+              "description": "Implement location input with city/area level geocoding",
+              "estimated_hours": 12,
+              "dependencies": ["T2.1.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.1.6",
+              "title": "Create interests input system",
+              "description": "Build free-form text interests input with normalization",
+              "estimated_hours": 8,
+              "dependencies": ["T2.1.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.1.7",
+              "title": "Build profile preview component",
+              "description": "Create component showing all entered profile data",
+              "estimated_hours": 4,
+              "dependencies": ["T2.1.4", "T2.1.5", "T2.1.6"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S2.2",
+          "title": "MBTI Personality Assessment",
+          "description": "16-question Myers-Briggs personality questionnaire with results",
+          "acceptance_criteria": [
+            "Users complete 16-question MBTI questionnaire",
+            "MBTI type result is calculated and displayed",
+            "MBTI type appears on user profile",
+            "Users can retake the assessment",
+            "MBTI type is used in matching algorithm"
+          ],
+          "tasks": [
+            {
+              "id": "T2.2.1",
+              "title": "Research and implement MBTI questionnaire logic",
+              "description": "Create 16-question MBTI assessment with scoring algorithm",
+              "estimated_hours": 20,
+              "dependencies": ["T2.1.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.2.2",
+              "title": "Build interactive quiz UI",
+              "description": "Create quiz interface with progress tracking and navigation",
+              "estimated_hours": 20,
+              "dependencies": ["T2.2.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.2.3",
+              "title": "Create MBTI result calculation",
+              "description": "Implement MBTI type assignment algorithm",
+              "estimated_hours": 12,
+              "dependencies": ["T2.2.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.2.4",
+              "title": "Design MBTI result display",
+              "description": "Create result display with personality type explanation",
+              "estimated_hours": 4,
+              "dependencies": ["T2.2.3"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.2.5",
+              "title": "Add retake functionality",
+              "description": "Allow users to retake MBTI assessment and update results",
+              "estimated_hours": 4,
+              "dependencies": ["T2.2.3"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S2.3",
+          "title": "Photo Upload & Privacy System",
+          "description": "Photo upload system with privacy controls and visibility management",
+          "acceptance_criteria": [
+            "Users can upload multiple photos",
+            "Photos are optional",
+            "Photos are hidden by default until connection",
+            "Users can toggle photo visibility",
+            "Photo upload supports common formats with size limits"
+          ],
+          "tasks": [
+            {
+              "id": "T2.3.1",
+              "title": "Implement file upload API",
+              "description": "Create file upload API with image validation and size limits",
+              "estimated_hours": 20,
+              "dependencies": ["T2.1.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.3.2",
+              "title": "Build photo upload UI",
+              "description": "Create photo upload interface with drag-drop, preview, and crop functionality",
+              "estimated_hours": 24,
+              "dependencies": ["T2.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.3.3",
+              "title": "Create photo storage system",
+              "description": "Implement photo storage with cloud or local storage and CDN integration",
+              "estimated_hours": 16,
+              "dependencies": ["T2.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.3.4",
+              "title": "Implement photo privacy controls",
+              "description": "Create photo visibility toggle logic and privacy controls",
+              "estimated_hours": 12,
+              "dependencies": ["T2.3.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.3.5",
+              "title": "Add photo management interface",
+              "description": "Create interface for deleting, replacing, and reordering photos",
+              "estimated_hours": 4,
+              "dependencies": ["T2.3.2"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.3.6",
+              "title": "Create photo display component",
+              "description": "Build photo display component with privacy state handling",
+              "estimated_hours": 4,
+              "dependencies": ["T2.3.4"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S2.4",
+          "title": "Mental Health Disclosure System",
+          "description": "Optional mental health condition disclosure with privacy controls",
+          "acceptance_criteria": [
+            "Users can optionally disclose mental health conditions",
+            "Disclosed conditions are visible if user chooses to share",
+            "Users can update or remove disclosure",
+            "Disclosure is not required",
+            "Conditions are searchable/matchable"
+          ],
+          "tasks": [
+            {
+              "id": "T2.4.1",
+              "title": "Design mental health condition data model",
+              "description": "Create data model for mental health conditions with privacy controls",
+              "estimated_hours": 12,
+              "dependencies": ["T2.1.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.4.2",
+              "title": "Build condition selection UI",
+              "description": "Create condition selection interface with optional disclosure toggles",
+              "estimated_hours": 16,
+              "dependencies": ["T2.4.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.4.3",
+              "title": "Implement condition visibility logic",
+              "description": "Add condition visibility logic in profile display",
+              "estimated_hours": 8,
+              "dependencies": ["T2.4.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T2.4.4",
+              "title": "Add condition editing functionality",
+              "description": "Allow users to edit and remove condition disclosures",
+              "estimated_hours": 8,
+              "dependencies": ["T2.4.3"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.4.5",
+              "title": "Create sensitive data handling",
+              "description": "Implement encryption and secure handling for mental health data",
+              "estimated_hours": 6,
+              "dependencies": ["T2.4.1"],
+              "priority": "high"
+            }
+          ]
+        },
+        {
+          "id": "S2.5",
+          "title": "Relationship Preferences",
+          "description": "Selection and display of relationship preferences",
+          "acceptance_criteria": [
+            "Users can select relationship preferences",
+            "Multiple preferences can be selected",
+            "Preferences are displayed on profile",
+            "Preferences are used in matching",
+            "Preferences are editable"
+          ],
+          "tasks": [
+            {
+              "id": "T2.5.1",
+              "title": "Design relationship preference data model",
+              "description": "Create data model for relationship preferences (casual, serious, friendship, roleplay)",
+              "estimated_hours": 8,
+              "dependencies": ["T2.1.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.5.2",
+              "title": "Build preference selection UI",
+              "description": "Create preference selection interface with multiple choice support",
+              "estimated_hours": 12,
+              "dependencies": ["T2.5.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.5.3",
+              "title": "Implement preference display",
+              "description": "Add preference display in profile views",
+              "estimated_hours": 6,
+              "dependencies": ["T2.5.2"],
+              "priority": "low"
+            },
+            {
+              "id": "T2.5.4",
+              "title": "Add preference editing functionality",
+              "description": "Allow preference editing in settings",
+              "estimated_hours": 4,
+              "dependencies": ["T2.5.3"],
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Matching Engine & Discovery",
+      "stories": [
+        {
+          "id": "S3.1",
+          "title": "Tinder-Style Swipe Interface",
+          "description": "Card-based swipe interface for browsing and liking profiles",
+          "acceptance_criteria": [
+            "Users can browse profiles in card-based interface",
+            "Users can swipe right (like) or left (pass)",
+            "Swiped profiles are not shown again",
+            "Interface displays role, age, location, interests, MBTI",
+            "Photos are hidden until connection",
+            "Interface is responsive"
+          ],
+          "tasks": [
+            {
+              "id": "T3.1.1",
+              "title": "Design swipe card component",
+              "description": "Create swipe card component with gesture recognition and animations",
+              "estimated_hours": 32,
+              "dependencies": ["T2.1.7"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.2",
+              "title": "Implement swipe logic",
+              "description": "Add swipe logic (left/right) with touch and mouse support",
+              "estimated_hours": 24,
+              "dependencies": ["T3.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.3",
+              "title": "Build profile card display",
+              "description": "Create profile card showing role, age, location, interests, MBTI",
+              "estimated_hours": 20,
+              "dependencies": ["T3.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.1.4",
+              "title": "Create swipe history tracking",
+              "description": "Implement swipe history and no more profiles state handling",
+              "estimated_hours": 16,
+              "dependencies": ["T3.1.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.1.5",
+              "title": "Add undo last swipe functionality",
+              "description": "Allow users to undo their last swipe with state management",
+              "estimated_hours": 12,
+              "dependencies": ["T3.1.4"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.1.6",
+              "title": "Implement swipe animations",
+              "description": "Add smooth swipe animations and transitions",
+              "estimated_hours": 12,
+              "dependencies": ["T3.1.2"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.1.7",
+              "title": "Add keyboard navigation support",
+              "description": "Implement keyboard navigation for accessibility",
+              "estimated_hours": 4,
+              "dependencies": ["T3.1.2"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S3.2",
+          "title": "Multi-Factor Matching Algorithm",
+          "description": "Complex matching algorithm combining role compatibility, interests, MBTI, and location",
+          "acceptance_criteria": [
+            "Algorithm combines role compatibility, shared interests, MBTI compatibility, location proximity",
+            "Role compatibility prioritizes complementary roles",
+            "Shared interests use keyword matching",
+            "MBTI compatibility is calculated",
+            "Location proximity groups users by city/area",
+            "Profiles are ranked by match relevance"
+          ],
+          "tasks": [
+            {
+              "id": "T3.2.1",
+              "title": "Research and design role compatibility matrix",
+              "description": "Create role compatibility matrix (caretaker + dependent, etc.)",
+              "estimated_hours": 24,
+              "dependencies": ["T2.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.2",
+              "title": "Implement interest matching algorithm",
+              "description": "Create interest matching with keyword normalization",
+              "estimated_hours": 20,
+              "dependencies": ["T2.1.6"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.3",
+              "title": "Build MBTI compatibility scoring",
+              "description": "Create MBTI compatibility scoring system based on personality research",
+              "estimated_hours": 20,
+              "dependencies": ["T2.2.3"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.4",
+              "title": "Create location proximity calculation",
+              "description": "Implement location proximity calculation and scoring",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.5"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.2.5",
+              "title": "Develop composite match score algorithm",
+              "description": "Create algorithm combining all matching factors",
+              "estimated_hours": 20,
+              "dependencies": ["T3.2.1", "T3.2.2", "T3.2.3", "T3.2.4"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.2.6",
+              "title": "Implement profile ranking",
+              "description": "Add profile ranking and sorting by match relevance",
+              "estimated_hours": 16,
+              "dependencies": ["T3.2.5"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.2.7",
+              "title": "Add match explanation feature",
+              "description": "Create match explanation feature (You matched because...)",
+              "estimated_hours": 12,
+              "dependencies": ["T3.2.5"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.2.8",
+              "title": "Handle edge cases",
+              "description": "Handle edge cases (rural areas, no matches, new users)",
+              "estimated_hours": 8,
+              "dependencies": ["T3.2.6"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.2.9",
+              "title": "Optimize algorithm performance",
+              "description": "Optimize algorithm performance for database queries",
+              "estimated_hours": 4,
+              "dependencies": ["T3.2.6"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S3.3",
+          "title": "Match Management System",
+          "description": "System for detecting mutual matches and managing match relationships",
+          "acceptance_criteria": [
+            "Mutual matches are detected when both users swipe right",
+            "Match notifications are sent to both users",
+            "Mutual matches unlock messaging ability",
+            "Users can view their match list",
+            "Users can unmatch at any time"
+          ],
+          "tasks": [
+            {
+              "id": "T3.3.1",
+              "title": "Design mutual match detection logic",
+              "description": "Create mutual match detection and creation logic",
+              "estimated_hours": 16,
+              "dependencies": ["T3.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T3.3.2",
+              "title": "Implement match notification system",
+              "description": "Create match notification system (in-app and push)",
+              "estimated_hours": 20,
+              "dependencies": ["T3.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.3.3",
+              "title": "Build matches dashboard",
+              "description": "Create matches dashboard with list view and conversation previews",
+              "estimated_hours": 20,
+              "dependencies": ["T3.3.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.3.4",
+              "title": "Create unmatch functionality",
+              "description": "Add unmatch functionality with confirmation and data cleanup",
+              "estimated_hours": 12,
+              "dependencies": ["T3.3.3"],
+              "priority": "medium"
+            },
+            {
+              "id": "T3.3.5",
+              "title": "Add match sorting and filtering",
+              "description": "Implement match sorting and filtering options (recent, active, etc.)",
+              "estimated_hours": 8,
+              "dependencies": ["T3.3.3"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.3.6",
+              "title": "Implement match analytics",
+              "description": "Add match analytics and success tracking",
+              "estimated_hours": 4,
+              "dependencies": ["T3.3.1"],
+              "priority": "low"
+            }
+          ]
+        },
+        {
+          "id": "S3.4",
+          "title": "Search & Discovery Enhancement",
+          "description": "Advanced search functionality for finding specific types of users",
+          "acceptance_criteria": [
+            "Users can search by role, interests, location, MBTI type",
+            "Search results are filtered and ranked by relevance",
+            "Search is optional enhancement to swiping",
+            "Search history is maintained"
+          ],
+          "tasks": [
+            {
+              "id": "T3.4.1",
+              "title": "Design search API",
+              "description": "Create search API with filtering by role, interests, location, MBTI",
+              "estimated_hours": 20,
+              "dependencies": ["T3.2.5"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.4.2",
+              "title": "Build advanced search UI",
+              "description": "Create advanced search interface with filter controls and results display",
+              "estimated_hours": 24,
+              "dependencies": ["T3.4.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.4.3",
+              "title": "Implement search result ranking",
+              "description": "Add search result ranking by match relevance",
+              "estimated_hours": 12,
+              "dependencies": ["T3.4.1"],
+              "priority": "low"
+            },
+            {
+              "id": "T3.4.4",
+              "title": "Add search history",
+              "description": "Implement search history and saved searches functionality",
+              "estimated_hours": 4,
+              "dependencies": ["T3.4.2"],
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Real-Time Messaging System",
+      "stories": [
+        {
+          "id": "S4.1",
+          "title": "WebSocket Infrastructure & Real-Time Messaging",
+          "description": "Real-time messaging infrastructure using WebSockets",
+          "acceptance_criteria": [
+            "Messages are delivered in real-time using WebSockets",
+            "Typing indicators show when user is composing",
+            "Message delivery status is shown",
+            "Message history is stored in database",
+            "Connection drops are handled gracefully"
+          ],
+          "tasks": [
+            {
+              "id": "T4.1.1",
+              "title": "Set up WebSocket server infrastructure",
+              "description": "Create WebSocket server infrastructure with connection management",
+              "estimated_hours": 24,
+              "dependencies": ["T3.3.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.2",
+              "title": "Implement real-time message delivery",
+              "description": "Create real-time message delivery and acknowledgment system",
+              "estimated_hours": 20,
+              "dependencies": ["T4.1.1"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.3",
+              "title": "Build message persistence layer",
+              "description": "Create message persistence layer with database storage",
+              "estimated_hours": 16,
+              "dependencies": ["T4.1.2"],
+              "priority": "high"
+            },
+            {
+              "id": "T4.1.4",
+              "title": "Create typing indicators",
+              "description": "Implement typing indicators and online presence tracking",
+              "estimated_hours": 16,
+              "dependencies": ["T4.1.1"],
+              "priority": "medium"
+            },
+            {
+              "id": "T4.1.5",
+              "title": "Implement message delivery status",
+              "description": "Add message delivery status (sent, delivered, read)",
+              "estimated_hours": 12,
+              "dependencies": ["T4.1.2"],
+              "priority": "medium"
+            },
+            {
+              "id": "T4.1.6",
+              "title": "Add WebSocket authentication",
+              "description": "Implement WebSocket authentication and user session management",
+              "estimated_hours": 12,
+              "dependencies": ["T4.1.1"],
+              "

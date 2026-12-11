@@ -1,0 +1,601 @@
+{
+  "epics": [
+    {
+      "id": "E1",
+      "title": "User Management & Authentication System",
+      "stories": [
+        {
+          "id": "S1.1",
+          "title": "User Registration & Authentication",
+          "description": "As a new user, I want to create an account with email/password so I can access the platform safely.",
+          "acceptance_criteria": [
+            "Users can sign up with email/username and password",
+            "Users must confirm they are 18+ years old (self-attestation)",
+            "Users are assigned one unique profile upon registration",
+            "Signup flow is completed in under 2 minutes",
+            "Users cannot create multiple profiles with the same email address"
+          ],
+          "tasks": [
+            {
+              "id": "T1.1.1",
+              "title": "Backend User Registration API",
+              "description": "Create user registration endpoint with email/password validation, implement age verification (18+ self-attestation), email uniqueness validation, password hashing with bcrypt",
+              "estimated_hours": 16,
+              "dependencies": [],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.1.2",
+              "title": "Email Verification System",
+              "description": "Email verification token generation and validation, email sending service integration, verification status tracking",
+              "estimated_hours": 12,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.1.3",
+              "title": "Authentication & Session Management",
+              "description": "Login/logout endpoints, JWT token generation and validation, session timeout (30 days inactivity), password reset functionality",
+              "estimated_hours": 14,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.1.4",
+              "title": "Frontend Registration Flow",
+              "description": "Registration form with validation, email verification UI, login/logout interface, password reset interface, age confirmation checkbox",
+              "estimated_hours": 18,
+              "dependencies": ["T1.1.1", "T1.1.2", "T1.1.3"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S1.2",
+          "title": "Profile Creation & Management",
+          "description": "As a user, I want to create and customize my profile with role selection, MBTI assessment, and personal information.",
+          "acceptance_criteria": [
+            "Users select exactly ONE primary role from predefined list",
+            "Selected role is permanent and cannot be changed after initial selection",
+            "Role is prominently displayed on user profile",
+            "Users complete a 16-question MBTI assessment during onboarding",
+            "Users can add profile information: age, location, bio, interests/hobbies"
+          ],
+          "tasks": [
+            {
+              "id": "T1.2.1",
+              "title": "Profile Data Model & API",
+              "description": "Profile database schema (role, MBTI, bio, interests, location), profile CRUD endpoints, role selection validation (permanent choice)",
+              "estimated_hours": 14,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.2.2",
+              "title": "MBTI Assessment System",
+              "description": "16-question MBTI assessment database, assessment scoring algorithm, result calculation and storage, retake limitation (once per 30 days)",
+              "estimated_hours": 20,
+              "dependencies": ["T1.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.2.3",
+              "title": "Photo Upload & Management",
+              "description": "Photo upload API with file validation, image storage (cloud storage integration), photo visibility toggle system, multiple photo support (max 10)",
+              "estimated_hours": 16,
+              "dependencies": ["T1.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.2.4",
+              "title": "Frontend Profile Creation",
+              "description": "Multi-step profile creation wizard, role selection interface (permanent warning), MBTI assessment UI, photo upload interface with drag-drop, profile editing interface",
+              "estimated_hours": 24,
+              "dependencies": ["T1.2.1", "T1.2.2", "T1.2.3"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S1.3",
+          "title": "User Settings & Privacy",
+          "description": "As a user, I want to control my privacy settings, manage blocked users, and customize my account preferences.",
+          "acceptance_criteria": [
+            "Users can toggle their profile visibility on/off",
+            "Users can block other users from their profile or from a message/match",
+            "Users can view a list of blocked users and unblock them at any time",
+            "Users can access a Settings page with notification preferences, privacy settings, profile visibility"
+          ],
+          "tasks": [
+            {
+              "id": "T1.3.1",
+              "title": "Privacy Settings Backend",
+              "description": "Profile visibility toggle, photo visibility controls, last active indicator settings",
+              "estimated_hours": 10,
+              "dependencies": ["T1.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.3.2",
+              "title": "User Blocking System",
+              "description": "Block/unblock user functionality, blocked users list management, block enforcement in matching/messaging",
+              "estimated_hours": 12,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T1.3.3",
+              "title": "Settings Frontend Interface",
+              "description": "Settings page with all privacy controls, blocked users management interface, account security settings (password change), account deletion functionality",
+              "estimated_hours": 16,
+              "dependencies": ["T1.3.1", "T1.3.2"],
+              "priority": "must-have"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Matching & Discovery Engine",
+      "stories": [
+        {
+          "id": "S2.1",
+          "title": "Swiping Interface & Profile Discovery",
+          "description": "As a user, I want to browse potential matches through an intuitive swiping interface.",
+          "acceptance_criteria": [
+            "Users see a swiping feed displaying one profile at a time (similar to Tinder)",
+            "Each profile card shows: role, age, location, MBTI type, interests, relationship preference",
+            "Photos are NOT shown on the swiping feed (remain hidden until connection)",
+            "Users can swipe left (pass) or right (like) on each profile",
+            "Swiping is intuitive and responsive (swipe gestures or tap buttons)"
+          ],
+          "tasks": [
+            {
+              "id": "T2.1.1",
+              "title": "Matching Algorithm Backend",
+              "description": "Multi-factor matching algorithm (role compatibility, interests, MBTI, location), profile scoring and ranking system, complementary role prioritization logic, geographic proximity weighting",
+              "estimated_hours": 24,
+              "dependencies": ["T1.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T2.1.2",
+              "title": "Swiping API Endpoints",
+              "description": "Swipe left/right action endpoints, profile feed generation API, swipe history tracking, prevent duplicate profile showing",
+              "estimated_hours": 14,
+              "dependencies": ["T2.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T2.1.3",
+              "title": "Frontend Swiping Interface",
+              "description": "Card-based swiping UI (Tinder-style), smooth swipe animations and gestures, profile card design (role, age, location, MBTI, interests), next profile loading",
+              "estimated_hours": 20,
+              "dependencies": ["T2.1.2"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S2.2",
+          "title": "Matching & Connection System",
+          "description": "As a user, I want to be notified when someone likes me back and unlock messaging capabilities.",
+          "acceptance_criteria": [
+            "When two users mutually swipe right on each other, a match is created",
+            "Both users receive an instant notification that they have matched",
+            "Match notification includes both users' names, roles, and profile preview",
+            "Upon mutual match, both users automatically unlock the ability to message each other",
+            "Matched users can see each other's photos (if photos are toggled on)"
+          ],
+          "tasks": [
+            {
+              "id": "T2.2.1",
+              "title": "Match Creation Logic",
+              "description": "Mutual swipe detection, match record creation, photo visibility unlock for matched users",
+              "estimated_hours": 12,
+              "dependencies": ["T2.1.2"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T2.2.2",
+              "title": "Match Notifications",
+              "description": "Real-time match notification system, push notification integration, match notification UI components",
+              "estimated_hours": 10,
+              "dependencies": ["T2.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T2.2.3",
+              "title": "Matches List Interface",
+              "description": "Matches tab with all current matches, match preview cards, unread message indicators, match management (unmatch functionality)",
+              "estimated_hours": 14,
+              "dependencies": ["T2.2.1"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S2.3",
+          "title": "Search & Filtering",
+          "description": "As a user, I want to search for specific types of profiles using filters.",
+          "acceptance_criteria": [
+            "Users can search for profiles by: role, location, interests, MBTI type, relationship preference",
+            "Search results display matching profiles in list or grid view",
+            "Search filters can be combined",
+            "Search results are paginated or infinite-scroll",
+            "Users can save search filters for future use"
+          ],
+          "tasks": [
+            {
+              "id": "T2.3.1",
+              "title": "Search Backend Implementation",
+              "description": "Search API with multiple filter criteria, location-based filtering, role, interests, MBTI filtering, search result pagination",
+              "estimated_hours": 16,
+              "dependencies": ["T2.1.1"],
+              "priority": "should-have"
+            },
+            {
+              "id": "T2.3.2",
+              "title": "Search Interface",
+              "description": "Advanced search form, filter selection UI, search results display, saved search functionality",
+              "estimated_hours": 14,
+              "dependencies": ["T2.3.1"],
+              "priority": "should-have"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Messaging & Communication System",
+      "stories": [
+        {
+          "id": "S3.1",
+          "title": "Core Messaging System",
+          "description": "As a user, I want to send and receive messages in real-time with my matches and potential connections.",
+          "acceptance_criteria": [
+            "Users can send and receive text messages in real-time",
+            "Messages are delivered immediately upon sending",
+            "Messages display sender name, timestamp, and message content",
+            "Users can view full conversation history with each matched user or message sender",
+            "User A can send a message to User B even if User B has not swiped right on User A"
+          ],
+          "tasks": [
+            {
+              "id": "T3.1.1",
+              "title": "Real-time Messaging Backend",
+              "description": "WebSocket implementation for real-time messaging, message storage and retrieval, message delivery confirmation, conversation management",
+              "estimated_hours": 20,
+              "dependencies": ["T1.2.1", "T2.2.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T3.1.2",
+              "title": "One-way Messaging System",
+              "description": "Allow messaging without mutual match, separate inbox for one-way messages, message request handling",
+              "estimated_hours": 14,
+              "dependencies": ["T3.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T3.1.3",
+              "title": "Message Frontend Interface",
+              "description": "Chat interface with real-time updates, message composition and sending, conversation list with recent activity, message history display",
+              "estimated_hours": 18,
+              "dependencies": ["T3.1.1", "T3.1.2"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S3.2",
+          "title": "Message Moderation & Safety",
+          "description": "As a platform, I want to detect and prevent predatory behavior through message analysis.",
+          "acceptance_criteria": [
+            "System monitors messages for patterns indicating predatory behavior",
+            "Flagged messages are reviewed by moderation system or flagged for manual review",
+            "Users can report individual messages as inappropriate",
+            "Message analysis includes keyword detection for common predatory phrases",
+            "Predatory behavior detection does not block messages in real-time"
+          ],
+          "tasks": [
+            {
+              "id": "T3.2.1",
+              "title": "Message Content Analysis",
+              "description": "Keyword detection for predatory behavior, pattern matching for grooming language, age lie detection algorithms, flagging system for manual review",
+              "estimated_hours": 16,
+              "dependencies": ["T3.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T3.2.2",
+              "title": "Message Reporting System",
+              "description": "Report individual messages functionality, report categorization and storage, integration with user reporting system",
+              "estimated_hours": 12,
+              "dependencies": ["T3.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T3.2.3",
+              "title": "Moderation Dashboard",
+              "description": "Admin interface for reviewing flagged messages, moderation action tracking, bulk moderation tools",
+              "estimated_hours": 14,
+              "dependencies": ["T3.2.1", "T3.2.2"],
+              "priority": "must-have"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Safety & Moderation System",
+      "stories": [
+        {
+          "id": "S4.1",
+          "title": "User Reporting & Shadowban System",
+          "description": "As a user, I want to report inappropriate behavior and have the platform take immediate protective action.",
+          "acceptance_criteria": [
+            "Users can report other users for predatory behavior, age lying, harassment, or other violations",
+            "Report form includes: reported user, reason for report, optional message/context, and timestamp",
+            "Upon report submission, user receives confirmation that report was received",
+            "Shadowbanned users appear banned to other users",
+            "Shadowbanned users cannot see they are banned",
+            "Shadowban is applied immediately upon report"
+          ],
+          "tasks": [
+            {
+              "id": "T4.1.1",
+              "title": "Reporting System Backend",
+              "description": "User reporting API with multiple categories, report storage and tracking, automatic shadowban trigger system",
+              "estimated_hours": 14,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T4.1.2",
+              "title": "Shadowban Implementation",
+              "description": "Shadowban user functionality, hide shadowbanned users from feeds/searches, maintain normal appearance for shadowbanned user, appeal system foundation",
+              "estimated_hours": 16,
+              "dependencies": ["T4.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T4.1.3",
+              "title": "Reporting Interface",
+              "description": "Report user form with categories, report confirmation feedback, report history for users",
+              "estimated_hours": 12,
+              "dependencies": ["T4.1.1"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S4.2",
+          "title": "Admin Moderation Tools",
+          "description": "As a moderator, I want comprehensive tools to review reports and manage user safety.",
+          "acceptance_criteria": [
+            "Admin dashboard displays: total users, active users, matches created, messages sent, reports submitted, shadowbans issued",
+            "Dashboard shows trends over time (daily, weekly, monthly)",
+            "Moderation team can view flagged messages and user reports",
+            "Admins can manually shadowban/unshadowban users",
+            "Admins can view user profiles and account details for investigation purposes"
+          ],
+          "tasks": [
+            {
+              "id": "T4.2.1",
+              "title": "Admin Dashboard Backend",
+              "description": "Admin API for user management, report queue management, user analytics and metrics, manual shadowban/unban controls",
+              "estimated_hours": 18,
+              "dependencies": ["T4.1.1", "T4.1.2"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T4.2.2",
+              "title": "Admin Dashboard Frontend",
+              "description": "Moderation queue interface, user profile investigation tools, bulk moderation actions, analytics dashboard",
+              "estimated_hours": 16,
+              "dependencies": ["T4.2.1"],
+              "priority": "must-have"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Mobile Application & User Experience",
+      "stories": [
+        {
+          "id": "S5.1",
+          "title": "Mobile App Foundation",
+          "description": "As a user, I want a smooth, mobile-optimized experience across all features.",
+          "acceptance_criteria": [
+            "Platform must be optimized for mobile devices (iOS and Android)",
+            "Swiping gestures must be responsive and smooth",
+            "UI must adapt to various screen sizes (phones, tablets)",
+            "App supports dark mode and light mode",
+            "Platform must be intuitive for users aged 18-28 with varying technical literacy"
+          ],
+          "tasks": [
+            {
+              "id": "T5.1.1",
+              "title": "Mobile App Architecture",
+              "description": "React Native or responsive web app setup, navigation structure and routing, state management implementation, API integration layer",
+              "estimated_hours": 20,
+              "dependencies": [],
+              "priority": "must-have"
+            },
+            {
+              "id": "T5.1.2",
+              "title": "Core UI Components",
+              "description": "Reusable component library, theme system (light/dark mode), loading states and error handling, form validation components",
+              "estimated_hours": 16,
+              "dependencies": ["T5.1.1"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S5.2",
+          "title": "Onboarding Experience",
+          "description": "As a new user, I want a guided onboarding process that helps me set up my profile quickly.",
+          "acceptance_criteria": [
+            "Onboarding sequence: Sign up → Confirm age → Create profile → Select role → MBTI assessment → Upload photos → Relationship preferences → Mental health disclosure → Start swiping",
+            "Each onboarding step has a clear 'Next' button and progress indicator",
+            "Users can skip optional steps (photos, mental health disclosure)",
+            "Onboarding is completable in under 10 minutes",
+            "Tutorial/help is provided for each step"
+          ],
+          "tasks": [
+            {
+              "id": "T5.2.1",
+              "title": "Onboarding Flow Implementation",
+              "description": "Multi-step onboarding wizard, progress indicators and navigation, skip optional steps functionality, tutorial and help integration",
+              "estimated_hours": 18,
+              "dependencies": ["T1.2.4"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T5.2.2",
+              "title": "First-time User Experience",
+              "description": "Welcome messages and tooltips, feature introduction overlays, help system integration",
+              "estimated_hours": 12,
+              "dependencies": ["T5.2.1"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S5.3",
+          "title": "Notifications & Engagement",
+          "description": "As a user, I want to receive timely notifications about matches and messages.",
+          "acceptance_criteria": [
+            "Users receive push notifications for: new matches, new messages, reported user actions, and account alerts",
+            "Notifications are delivered in real-time or near real-time",
+            "Users can customize notification preferences (enable/disable by type)",
+            "Users receive email notifications for: new matches (optional), new messages (optional), account alerts (mandatory)",
+            "Users can unsubscribe from optional email notifications"
+          ],
+          "tasks": [
+            {
+              "id": "T5.3.1",
+              "title": "Push Notification System",
+              "description": "Push notification service integration, notification preferences management, real-time notification delivery",
+              "estimated_hours": 14,
+              "dependencies": ["T2.2.1", "T3.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T5.3.2",
+              "title": "Email Notification System",
+              "description": "Email template system, notification scheduling and delivery, unsubscribe management",
+              "estimated_hours": 12,
+              "dependencies": ["T5.3.1"],
+              "priority": "must-have"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Infrastructure & DevOps",
+      "stories": [
+        {
+          "id": "S6.1",
+          "title": "Production Infrastructure",
+          "description": "As a platform, I need reliable, scalable infrastructure to serve users effectively.",
+          "acceptance_criteria": [
+            "Platform must maintain 99.5% uptime",
+            "Automated health checks and failover mechanisms must be in place",
+            "Database replication and backup systems must ensure data recovery in case of failure",
+            "Platform must be architected to scale from MVP (UK-only, ~1,000 users) to international scale (multiple countries, 100,000+ users)",
+            "Caching strategies (Redis), CDN for static assets, and load balancing must be implemented from day one"
+          ],
+          "tasks": [
+            {
+              "id": "T6.1.1",
+              "title": "Cloud Infrastructure Setup",
+              "description": "AWS/Azure infrastructure provisioning, database setup with replication, load balancer and CDN configuration, SSL certificate management",
+              "estimated_hours": 16,
+              "dependencies": [],
+              "priority": "must-have"
+            },
+            {
+              "id": "T6.1.2",
+              "title": "CI/CD Pipeline",
+              "description": "Automated testing pipeline, deployment automation, environment management (dev/staging/prod)",
+              "estimated_hours": 14,
+              "dependencies": ["T6.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T6.1.3",
+              "title": "Monitoring & Logging",
+              "description": "Application performance monitoring, error tracking and alerting, user activity logging, security audit logging",
+              "estimated_hours": 12,
+              "dependencies": ["T6.1.1"],
+              "priority": "must-have"
+            }
+          ]
+        },
+        {
+          "id": "S6.2",
+          "title": "Security & Compliance",
+          "description": "As a platform handling sensitive data, I need robust security and GDPR compliance.",
+          "acceptance_criteria": [
+            "All data transmission must use HTTPS/TLS encryption",
+            "Passwords must be hashed with bcrypt or similar strong algorithm",
+            "User data must be encrypted at rest",
+            "SQL injection, XSS, and CSRF attacks must be prevented through input validation and parameterized queries",
+            "Platform must comply with GDPR (UK/EU data protection)",
+            "Users must be able to request data export or deletion"
+          ],
+          "tasks": [
+            {
+              "id": "T6.2.1",
+              "title": "Security Implementation",
+              "description": "HTTPS/TLS enforcement, input validation and sanitization, SQL injection prevention, XSS and CSRF protection",
+              "estimated_hours": 16,
+              "dependencies": ["T1.1.1", "T2.1.1", "T3.1.1"],
+              "priority": "must-have"
+            },
+            {
+              "id": "T6.2.2",
+              "title": "GDPR Compliance",
+              "description": "Data export functionality, data deletion procedures, privacy policy implementation, consent management",
+              "estimated_hours": 12,
+              "dependencies": ["T1.1.1"],
+              "priority": "must-have"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "team_id": "team1",
+      "team_name": "Core Platform Team",
+      "epics": ["E1", "E4", "E6"],
+      "model_tier": "code"
+    },
+    {
+      "team_id": "team2",
+      "team_name": "Matching Engine Team",
+      "epics": ["E2"],
+      "model_tier": "code"
+    },
+    {
+      "team_id": "team3",
+      "team_name": "Communication Team",
+      "epics": ["E3", "E5"],
+      "model_tier": "code"
+    }
+  ],
+  "sprint_count": 12,
+  "current_sprint": 1
+}
